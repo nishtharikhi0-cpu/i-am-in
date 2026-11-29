@@ -139,6 +139,24 @@ html.preloading{overflow:hidden}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:44px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
 .five{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:44px}
+.bet{margin-top:36px;display:flex;gap:22px;align-items:flex-start;padding:30px 32px}
+.bet .q{font-size:22px;line-height:1.5;font-weight:600;color:var(--ink)}
+.bet .q em{font-style:normal;color:var(--coral-deep)}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+.loop .card{padding:24px;display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+.loop .stg{justify-self:start;align-self:start;font-size:12px;font-weight:700;letter-spacing:.4px;border-radius:10px;padding:4px 10px;background:var(--coral-wash);color:var(--coral-deep)}
+.loop h3{margin-top:16px;font-size:18px;line-height:1.35}
+.loop p{font-size:15px;line-height:1.5;margin-top:8px;color:var(--ink2)}
+.loop .m{padding-top:18px}
+.loop .m b{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.loop .m li{list-style:none;font-size:14.5px;line-height:1.45;padding:6px 0;border-top:1px solid var(--line)}
+.ns{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:18px;margin-top:18px}
+.ns .card{padding:24px}
+.ns h3{font-size:17px;margin-top:10px}
+.ns p,.ns li{font-size:15px;line-height:1.5;color:var(--ink2)}
+.ns ul{margin-top:8px;padding-left:18px}
+.ns li{margin-top:4px}
+.ns .star{font-size:24px;line-height:1.3;font-weight:700;color:var(--ink);margin-top:10px}
 .five h3{margin-top:20px;font-size:18px}
 .five p,.three p{font-size:15px;line-height:1.5;margin-top:8px}
 .steps{display:flex;flex-direction:column;gap:14px;margin-top:16px}
@@ -231,6 +249,8 @@ footer{padding:40px 0 56px;color:var(--ink3);font-size:14px}
   .film,.ds{grid-template-columns:1fr}
   .note{display:none}
   .five{grid-template-columns:repeat(2,1fr)}
+  .loop{grid-template-columns:repeat(2,1fr)}
+  .ns{grid-template-columns:1fr}
   .cast{grid-template-columns:repeat(3,1fr)}
   .stages{grid-template-columns:repeat(4,1fr)}
   .three{grid-template-columns:1fr 1fr}
@@ -243,7 +263,9 @@ footer{padding:40px 0 56px;color:var(--ink3);font-size:14px}
 @media (max-width:640px){
   .wrap{padding:0 20px}
   section{padding:64px 0}
-  .two,.five,.three,.cast{grid-template-columns:1fr}
+  .two,.five,.three,.cast,.loop{grid-template-columns:1fr}
+  .bet{flex-direction:column;padding:24px}
+  .bet .q{font-size:19px}
   .stages{grid-template-columns:1fr 1fr}
   .elev{grid-template-columns:1fr 1fr}
   .pillnav a.l,.pillnav .sep{display:none}
@@ -294,6 +316,7 @@ footer{padding:40px 0 56px;color:var(--ink3);font-size:14px}
     <a class="l" href="#flow">The flow</a>
     <a class="l" href="#design-system">Design system</a>
     <a class="l" href="#screens">Screens</a>
+    <a class="l" href="#growth">Growth</a>
     <a class="cta-film" href="#film">Watch the film <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg></a>
   </nav>
 </header>
@@ -594,14 +617,93 @@ footer{padding:40px 0 56px;color:var(--ink3);font-size:14px}
   </div>
 </section>
 
-<section id="film" class="tint">
+<section id="growth" class="tint">
+  <div class="wrap">
+    <div class="over">Growth hypothesis</div>
+    <h2>Every trip brings five new people in</h2>
+    <p style="margin-top:14px">Most travel apps have to win each traveller one by one. A group trip has an organiser, and the organiser brings the group. So the product grows when more trips get from “we should go” to a locked plan.</p>
+
+    <div class="card bet">
+      <div class="num">✦</div>
+      <div class="q">If Riya gets a real plan in one tap, and friends can say yes from WhatsApp without installing anything, <em>more trips reach a locked plan</em>. Every locked trip then brings five people into the app.</div>
+    </div>
+
+    <div class="loop">
+      <div class="card">
+        <span class="stg">Activation</span>
+        <h3>A plan before any typing</h3>
+        <p>Plan a trip opens with the places, dates and budget already filled in from the gang’s saves. Riya sees a drafted plan in her first minute.</p>
+        <ul class="m"><b>We’d measure</b>
+          <li>Time from first open to a drafted plan</li>
+          <li>Share of new organisers who send an invite on day one</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="stg">Acquisition</span>
+        <h3>Friends join from the chat</h3>
+        <p>Each invite is written for that friend and opens as a web page from WhatsApp, with nothing to install. One organiser brings five people in.</p>
+        <ul class="m"><b>We’d measure</b>
+          <li>Invites opened per invite sent</li>
+          <li>New people reached per organiser</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="stg">Conversion</span>
+        <h3>From maybe to I’m in</h3>
+        <p>Picks come pre-filled, a maybe gets three ways to make it work, nudges land when each friend usually replies, and the vote happens in the chat.</p>
+        <ul class="m"><b>We’d measure</b>
+          <li>Invite opened → I’m in</li>
+          <li>Share of maybes that become a yes</li>
+          <li>Days from first invite to a locked plan</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="stg">Retention</span>
+        <h3>The next trip starts here</h3>
+        <p>Past trips sit on Home with Plan again. Friends who joined from a link have seen how easy it was, and some will plan the next trip themselves.</p>
+        <ul class="m"><b>We’d measure</b>
+          <li>Organisers who plan a second trip within six months</li>
+          <li>Invited friends who later start a trip of their own</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ns">
+      <div class="card">
+        <span class="over">North star</span>
+        <div class="star">Trips locked with most of the group in</div>
+        <p style="margin-top:8px">A plan only counts when the group has actually said yes, not when it’s created.</p>
+      </div>
+      <div class="card">
+        <span class="over grey">Guardrails</span>
+        <h3>Growth that doesn’t annoy</h3>
+        <ul>
+          <li>Friends who mute or leave after a reminder</li>
+          <li>Private budget notes that end in someone dropping out</li>
+          <li>Suggestions Riya undoes or ignores</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="over grey">First tests</span>
+        <h3>What we’d try first</h3>
+        <ul>
+          <li>An invite written for each friend vs one message for everyone</li>
+          <li>Reminders at each friend’s usual time vs a fixed time</li>
+          <li>A maybe with options vs a plain maybe</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="film">
   <div class="wrap film">
     <div>
       <div class="over">The film</div>
       <h1>The whole story in one take</h1>
       <p class="lede">A 92-second walkthrough of the prototype, from Riya tapping Plan a trip to the final map. Every tap shows the cursor, the button pressing in and the next screen arriving.</p>
       <div class="recap"><span class="pill">Start a trip</span><span class="pill">Agree on a plan</span><span class="pill">If someone drops out</span><span class="pill">Plan the days</span></div>
-      <p class="small" style="margin-top:18px">Press play on the phone. The film is silent, so it’s fine to watch anywhere.</p>
+      <p class="small" style="margin-top:18px">Press play on the phone. Turn the sound on for soft taps and chimes.</p>
     </div>
     <div class="phone"><video id="filmvideo" src="media/walkthrough.mp4" poster="media/poster.jpg" controls playsinline preload="metadata" aria-label="i am in prototype walkthrough, 92 seconds"></video></div>
   </div>
