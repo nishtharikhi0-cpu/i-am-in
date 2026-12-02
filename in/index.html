@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In · group trips, planned where the group already talks</title>
+<meta name="description" content="In: an AI trip planner that lives in your WhatsApp group, with a companion app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:Figtree,system-ui,sans-serif;color:#1F1F1F;background:#FFFFFF;-webkit-font-smoothing:antialiased}
+h1,h2,h4,p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #EFEFF1}
+.bar{display:flex;align-items:center;gap:24px;height:64px}
+nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{font-size:14px;color:#5F5F66;text-decoration:none;padding:8px 12px;border-radius:18px;white-space:nowrap}
+nav a:hover{background:#F3F3F4;color:#1F1F1F}
+.eb{font-size:13px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:#8E8E93;display:flex;gap:10px;align-items:center}
+.eb span{color:#1F1F1F}
+h1{font-family:'Bricolage Grotesque',Figtree,sans-serif;font-weight:500;font-size:clamp(44px,6vw,80px);line-height:1.02;letter-spacing:-2px;margin-top:20px}
+h2{font-family:'Bricolage Grotesque',Figtree,sans-serif;font-weight:500;font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-1px;margin-top:14px}
+h2.xl{font-size:clamp(34px,4.4vw,58px);max-width:900px}
+.lead{font-size:18px;line-height:1.55;color:#5F5F66;margin-top:18px;max-width:560px}
+h4{font-size:17px;font-weight:600}
+.hero{padding:72px 0 40px;background:radial-gradient(70% 60% at 80% 40%,#F4F4F2,#FFFFFF 70%)}
+.heroin{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.cta{display:inline-flex;margin-top:28px;height:48px;align-items:center;padding:0 22px;border-radius:24px;background:#1F1F1F;color:#fff;text-decoration:none;font-weight:500}
+.fan{position:relative;height:600px}
+.fan img{position:absolute;width:250px;border-radius:38px;box-shadow:0 0 0 1px #E6E6E8,0 40px 60px -30px rgba(0,0,0,.35);top:50%;left:50%}
+.f1{transform:translate(-120%,-45%) rotate(-7deg)}.f3{transform:translate(20%,-45%) rotate(7deg)}.f2{transform:translate(-50%,-52%);z-index:2}
+.band{padding:110px 0;background:#F7F7F6}
+.chap{padding:110px 0;border-top:1px solid #F0F0F2}
+.two{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:56px;align-items:center}
+.txt .lead{max-width:420px}
+.wide4 .lead{max-width:640px}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}.row4 .ph{width:auto}
+.rail{display:flex;gap:22px;justify-content:safe flex-end;overflow-x:auto;padding:12px 4px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.ph{margin:0;flex:none;width:220px;scroll-snap-align:start}
+.ph img{width:100%;height:auto;display:block;border-radius:34px;box-shadow:0 0 0 1px #E6E6E8,0 30px 50px -28px rgba(0,0,0,.3)}
+figcaption{font-size:14px;color:#6E6E73;text-align:center;margin-top:14px}
+.pts{display:flex;flex-direction:column;gap:10px;margin-top:28px}
+.pt{padding:14px 18px;border-radius:16px;border:1px solid #EDEDEF;background:#fff}.pt p{font-size:15px;color:#6E6E73;margin-top:3px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:48px}
+.card{background:#fff;border:1px solid #EDEDEF;border-radius:22px;padding:26px}.card p{font-size:16px;line-height:1.5;color:#6E6E73;margin-top:8px}
+.card .n{font-size:13px;font-weight:600;color:#8E8E93;display:block;margin-bottom:14px}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:44px}
+.step{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #EDEDEF;border-radius:20px;padding:18px;transition:transform .2s,box-shadow .2s}
+.step:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px rgba(0,0,0,.35)}
+.step span{font-size:13px;font-weight:600;color:#8E8E93}.step h4{margin-top:10px}.step p{font-size:14px;color:#6E6E73;margin-top:4px;line-height:1.4}
+.dark{padding:110px 0;background:#161616;color:#F5F5F5}.dark .eb{color:#8E8E93}.dark .lead{color:#B8B8BC}
+.wide{width:100%;height:auto;border-radius:22px;margin-top:44px;display:block}
+.dcard{background:#232323;border-radius:22px;padding:28px}.dcard p{color:#B8B8BC;margin-top:8px;font-size:16px}
+.webs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}.webs figure{margin:0}
+.webs img{width:100%;border-radius:14px;box-shadow:0 0 0 1px #E6E6E8,0 24px 40px -24px rgba(0,0,0,.3);display:block}
+footer{padding:80px 0;border-top:1px solid #F0F0F2}.foot{display:flex;gap:40px;align-items:center}.foot p{color:#5F5F66;font-size:17px;max-width:560px}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:980px){.heroin,.two{grid-template-columns:1fr}.fan{height:480px}.fan img{width:200px}.rail{justify-content:flex-start}.steps{grid-template-columns:repeat(2,1fr)}.row4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.row4 .ph{width:220px}.fan{overflow:hidden}.wrap{padding:0 20px}.g3,.webs{grid-template-columns:1fr}.g2{grid-template-columns:1fr}nav{display:none}}
+</style>
+<script>
+document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',()=>{const els=document.querySelectorAll('.rv');
+if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const sib=[...e.target.parentElement.children].indexOf(e.target);e.target.style.transitionDelay=Math.min(sib,6)*80+'ms';e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+els.forEach(e=>io.observe(e))});
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap bar"><svg viewBox="-6 -10 380 210" width="64" role="img" aria-label="In" style="display:block;overflow:visible"><path fill="#1F1F1F" fill-rule="evenodd" d="M91.5 191.1C83.7 189.2 75.3 182.0 71.6 174.1C68.4 167.1 68.6 152.8 72.2 144.2C76.4 134.1 81.0 127.2 89.8 117.9C103.1 103.9 124.8 88.9 142.2 81.8C148.8 79.1 150.0 78.2 150.0 76.3C150.0 75.0 148.9 72.8 147.5 71.5C141.4 65.3 126.1 70.8 91.3 91.3C66.4 106.1 47.3 113.8 28.7 116.6C19.2 118.0 10.5 117.5 6.7 115.4C1.2 112.3 -1.2 106.3 1.0 101.1C3.5 95.0 4.7 94.6 22.8 93.9C50.3 92.8 59.6 89.5 92.5 69.5C119.1 53.4 133.3 47.3 147.0 46.3C156.0 45.7 161.2 46.9 166.9 51.1C171.3 54.2 176.0 62.3 176.0 66.8C176.0 69.9 177.5 69.6 189.2 64.5C201.8 58.9 206.5 57.7 211.3 59.1C217.1 60.7 219.0 64.0 219.0 72.4L219.0 79.5L228.0 70.8C239.3 59.9 245.5 56.6 256.1 56.2C262.2 55.9 264.5 56.2 267.6 57.8C278.4 63.3 280.7 71.3 279.2 97.5C277.8 122.4 279.4 128.2 288.3 129.7C298.2 131.3 317.8 114.6 334.5 90.5C346.3 73.5 348.3 71.3 353.3 69.9C362.3 67.5 368.9 72.7 367.5 81.1C366.1 89.4 349.6 111.4 331.9 128.5C319.4 140.5 308.6 148.5 298.2 153.2C288.8 157.6 276.8 158.3 269.2 155.0C262.7 152.2 257.1 146.1 253.9 138.3C251.7 132.9 251.6 130.9 251.2 108.3C250.8 82.7 250.5 81.1 246.1 82.5C242.6 83.6 232.2 95.8 226.5 105.4C223.5 110.6 216.7 123.6 211.5 134.3C203.2 151.4 201.6 154.1 198.3 156.1C195.7 157.8 193.1 158.5 190.1 158.4C186.3 158.3 185.2 157.7 182.2 154.5C178.9 150.9 178.8 150.5 179.3 144.6C179.6 141.3 182.6 130.0 185.9 119.6C192.0 100.7 195.5 86.6 194.5 85.0C194.2 84.6 190.1 85.4 185.3 86.9C177.0 89.4 176.5 89.8 176.2 92.5C174.8 107.2 168.5 128.2 161.4 142.0C144.1 175.8 114.4 196.6 91.5 191.1Z M112.3 164.3C120.3 160.2 131.4 147.1 137.9 134.2C141.6 126.9 147.5 109.6 148.5 103.1L149.2 98.7L142.4 102.5C129.9 109.3 121.6 115.4 112.4 124.5C105.0 131.9 102.5 135.1 99.0 142.2C93.0 154.3 93.2 162.7 99.4 165.9C102.0 167.2 108.2 166.5 112.3 164.3Z"></path><path class="dia" fill="#1F1F1F" d="M163.5 -7 C168 -7 187 12 187 16.5 C187 21 168 40 163.5 40 C159 40 140 21 140 16.5 C140 12 159 -7 163.5 -7 Z"></path></svg><nav><a href="#whos">Who’s in</a><a href="#where">Where to</a><a href="#conflict">Conflict</a><a href="#catchup">Catch-up</a><a href="#visas">Visas</a><a href="#flights">Flights</a></nav></div></header>
+
+<section class="hero"><div class="wrap heroin">
+<div class="htxt rv"><p class="eb">Product design · group travel · Dec 2026</p>
+<h1>Group trips, planned where the group already talks</h1>
+<p class="lead">In is an AI trip planner that lives in your WhatsApp group. It invites, reads the room, settles money talks in private, sorts visas and books flights. The app holds everything a chat can’t.</p>
+<a class="cta" href="#journey">See the journey ↓</a></div>
+<div class="fan">
+<img class="f1" src="media/V2Picks.webp" alt="Place picks in the In app">
+<img class="f3" src="media/V2BookedSide.webp" alt="Boarding pass for everyone">
+<img class="f2" src="media/V2Home.webp" alt="In app home with the plane-window trip card">
+</div></div></section>
+
+<section class="band"><div class="wrap">
+<p class="eb">The problem</p><h2 class="xl">Group trips die in the group chat</h2>
+<div class="g3">
+<div class="card rv"><h4>Nobody owns it</h4><p>Plans start with “we should go somewhere” and stall. Someone has to chase dates, places and money, and nobody wants that job.</p></div>
+<div class="card rv"><h4>The chat buries everything</h4><p>Ideas, votes and doubts scroll away. Whoever was offline for a day has lost the thread.</p></div>
+<div class="card rv"><h4>Hard talks go unsaid</h4><p>Budget, visas and “I’m not sure” are awkward in front of everyone, so people go quiet instead.</p></div>
+</div></div></section>
+
+<section class="chap" id="idea"><div class="wrap two">
+<div class="txt rv"><p class="eb">The idea</p><h2>WhatsApp is the front door, the app is the back office</h2><p class="lead">Nobody downloads anything to join. In works inside the group, and the same chat syncs to the app for planning, documents, money and tickets.</p><div class="pts"><div class="pt"><h4>In the group</h4><p>Invites, polls and answers whenever someone asks @In</p></div><div class="pt"><h4>One to one</h4><p>Money, worries and catch-ups go to a private chat</p></div><div class="pt"><h4>In the app</h4><p>Cards to compare, track, pay and keep</p></div></div></div>
+<div class="rail"><figure class="ph rv"><img src="media/V2WAAsk.webp" alt="Arjun asks In who’s in, in WhatsApp" loading="lazy" width="390" height="844"><figcaption>Ask @In in the group</figcaption></figure><figure class="ph rv"><img src="media/V2Synced.webp" alt="The same chat synced in the app" loading="lazy" width="390" height="844"><figcaption>Same chat, in the app</figcaption></figure></div></div></section>
+
+<section class="band" id="journey"><div class="wrap">
+<p class="eb">The journey</p><h2 class="xl">One trip, seven moments where In steps in</h2>
+<p class="lead">Riya plans 24–30 Dec with Sana, Arjun, Meera, Kabir, Zoya and Dev.</p>
+<div class="steps"><a class="step rv" href="#whos"><span>01</span><h4>Who’s in</h4><p>Invite and chase replies</p></a><a class="step rv" href="#where"><span>02</span><h4>Where to</h4><p>Read the chat, run a vote</p></a><a class="step rv" href="#conflict"><span>03</span><h4>Conflict</h4><p>Solve it one to one</p></a><a class="step rv" href="#catchup"><span>04</span><h4>Catch-up</h4><p>Brief whoever missed it</p></a><a class="step rv" href="#visas"><span>05</span><h4>Visas</h4><p>Plan, nudge, guide</p></a><a class="step rv" href="#flights"><span>06</span><h4>Flights</h4><p>Wallet, split, book</p></a><a class="step rv" href="#flights"><span>07</span><h4>Boarding</h4><p>Passes for everyone</p></a></div></div></section>
+
+<section class="chap" id="home"><div class="wrap two">
+<div class="txt rv"><p class="eb">The app home</p><h2>A trip card you want to tap</h2><p class="lead">A plane window that opens as the screen appears, drifting between Paris, New York and the Maldives. Pending replies and threads sit below.</p><div class="pts"><div class="pt"><h4>Plane window</h4><p>A real cabin frame; the shade lifts on load</p></div><div class="pt"><h4>Connect your apps</h4><p>WhatsApp and Calendar in one bar</p></div><div class="pt"><h4>Where to?</h4><p>A card stack, bottom right, opens the picks</p></div></div></div>
+<div class="rail"><figure class="ph rv"><img src="media/V2Home.webp" alt="In app home" loading="lazy" width="390" height="844"><figcaption>Home</figcaption></figure><figure class="ph rv"><img src="media/V2Trip.webp" alt="Trip thread" loading="lazy" width="390" height="844"><figcaption>Start with who’s coming</figcaption></figure></div></div></section>
+
+<section class="chap" id="whos"><div class="wrap two">
+<div class="txt rv"><p class="eb"><span>01</span>Who’s in</p><h2>In invites the group and keeps count</h2><p class="lead">In posts the invite, privately asks the quiet ones, and answers “who’s actually in?” whenever someone asks.</p></div>
+<div class="rail"><figure class="ph rv"><img src="media/V2WhatsApp.webp" alt="WhatsApp group with In’s invite" loading="lazy" width="390" height="844"><figcaption>The invite lands</figcaption></figure><figure class="ph rv"><img src="media/V2WAAsk.webp" alt="Arjun asks In for status" loading="lazy" width="390" height="844"><figcaption>Anyone can ask @In</figcaption></figure><figure class="ph rv"><img src="media/V2Synced.webp" alt="The same chat in the app" loading="lazy" width="390" height="844"><figcaption>Synced in the app</figcaption></figure></div></div></section>
+
+<section class="chap" id="where"><div class="wrap">
+<div class="txt rv wide4"><p class="eb"><span>02</span>Where to</p><h2>In reads the chat, then the group votes</h2><p class="lead">Sana wants Japan, Meera New York, Kabir anything cheap. In sums up who backs what, adds cheaper picks for Kabir, and runs a WhatsApp poll.</p></div>
+<div class="row4"><figure class="ph rv"><img src="media/V2WAChat.webp" alt="The gang suggests places" loading="lazy" width="390" height="844"><figcaption>Everyone throws out places</figcaption></figure><figure class="ph rv"><img src="media/V2WAInfer.webp" alt="In shows where the chat is leaning" loading="lazy" width="390" height="844"><figcaption>“What’s everyone saying?”</figcaption></figure><figure class="ph rv"><img src="media/V2Picks.webp" alt="Swipeable place cards" loading="lazy" width="390" height="844"><figcaption>Swipe to compare</figcaption></figure><figure class="ph rv"><img src="media/V2WAPoll.webp" alt="WhatsApp poll, Japan wins" loading="lazy" width="390" height="844"><figcaption>Japan wins the vote</figcaption></figure></div></div></section>
+
+<section class="chap" id="conflict"><div class="wrap two">
+<div class="txt rv"><p class="eb"><span>03</span>Conflict</p><h2>Money talks happen one to one</h2><p class="lead">Kabir says Japan is over budget. In calms the group, then gives him three costed ways in, privately.</p><div class="pts"><div class="pt"><h4>Nobody called out</h4><p>The group only hears the outcome</p></div><div class="pt"><h4>Real options</h4><p>Hostels, joining later, or paying in parts</p></div><div class="pt"><h4>Resolved</h4><p>His share drops from ₹85k to ₹64k</p></div></div></div>
+<div class="rail"><figure class="ph rv"><img src="media/V2WAConflict.webp" alt="Kabir says Japan is over budget" loading="lazy" width="390" height="844"><figcaption>The clash</figcaption></figure><figure class="ph rv"><img src="media/V2WAKabir.webp" alt="In offers Kabir three options" loading="lazy" width="390" height="844"><figcaption>Kabir’s private chat</figcaption></figure><figure class="ph rv"><img src="media/V2WAResolved.webp" alt="The group hears Kabir is coming" loading="lazy" width="390" height="844"><figcaption>Back on</figcaption></figure></div></div></section>
+
+<section class="chap" id="catchup"><div class="wrap two">
+<div class="txt rv"><p class="eb"><span>04</span>Catch-up</p><h2>Missed it all? One card catches you up</h2><p class="lead">Zoya was offline for the whole discussion. In sends her a summary privately and asks the two things she needs to answer.</p></div>
+<div class="rail"><figure class="ph rv"><img src="media/V2WAMissed.webp" alt="Zoya missed the chat" loading="lazy" width="390" height="844"><figcaption>“I missed everything”</figcaption></figure><figure class="ph rv"><img src="media/V2WADM.webp" alt="Catch-up card for Zoya" loading="lazy" width="390" height="844"><figcaption>Here’s what you missed</figcaption></figure><figure class="ph rv"><img src="media/V2WADM2.webp" alt="Zoya replies I’m in" loading="lazy" width="390" height="844"><figcaption>The group hears</figcaption></figure></div></div></section>
+
+<section class="dark"><div class="wrap">
+<p class="eb">Behind the scenes</p><h2 class="xl">The group chat and In’s private chats, side by side</h2>
+<p class="lead">Each time In reaches one person, their private chat lights up: Kabir, Dev, Zoya and Arjun.</p>
+<img class="wide rv" src="media/V2Sim.webp" alt="Simulation of the group chat with In’s private chats beside it" loading="lazy">
+</div></section>
+
+<section class="chap" id="visas"><div class="wrap two">
+<div class="txt rv"><p class="eb"><span>05</span>Visas</p><h2>A group plan, with private nudges</h2><p class="lead">Everyone applies on their own passport. In posts one plan, tracks each person and helps whoever is stuck, one to one.</p></div>
+<div class="rail"><figure class="ph rv"><img src="media/V2WAVisa.webp" alt="In posts the visa plan" loading="lazy" width="390" height="844"><figcaption>The plan in the group</figcaption></figure><figure class="ph rv"><img src="media/V2WAArjun.webp" alt="Arjun sends his statement" loading="lazy" width="390" height="844"><figcaption>Arjun, privately</figcaption></figure><figure class="ph rv"><img src="media/V2Visa.webp" alt="Visa tracker" loading="lazy" width="390" height="844"><figcaption>Tracker in the app</figcaption></figure></div></div></section>
+
+<section class="chap" id="zoya"><div class="wrap">
+<div class="txt rv wide4"><p class="eb">Visas, in the app</p><h2>“I don’t want to apply.” In works through it with Zoya</h2><p class="lead">In doesn’t push. It asks what’s putting her off, answers each worry, then guides her one step at a time.</p></div>
+<div class="row4"><figure class="ph rv"><img src="media/V2ZoyaNo.webp" alt="Zoya says no; In asks why" loading="lazy" width="390" height="844"><figcaption>Asks what’s behind it</figcaption></figure><figure class="ph rv"><img src="media/V2ZoyaWhy.webp" alt="In answers each worry" loading="lazy" width="390" height="844"><figcaption>Answers each worry</figcaption></figure><figure class="ph rv"><img src="media/V2ZoyaScan.webp" alt="Scanning the open passport" loading="lazy" width="390" height="844"><figcaption>Scans the open passport</figcaption></figure><figure class="ph rv"><img src="media/V2ZoyaDone.webp" alt="Visa file ready" loading="lazy" width="390" height="844"><figcaption>Ready to submit</figcaption></figure></div></div></section>
+
+<section class="chap" id="docs"><div class="wrap two">
+<div class="txt rv"><p class="eb">Documents</p><h2>Everyone’s papers in one wallet</h2><p class="lead">Each traveller has their own: visa with QR, passport, flights, stays, insurance and arrival QR, saved offline and private by default.</p><div class="pts"><div class="pt"><h4>Baskets</h4><p>Each theme in a 3D basket, with packed and soon stickers</p></div><div class="pt"><h4>Passport as a book</h4><p>Opens on load, photo page and visa side by side</p></div></div></div>
+<div class="rail"><figure class="ph rv"><img src="media/V2Docs.webp" alt="My documents in baskets" loading="lazy" width="390" height="844"><figcaption>My documents</figcaption></figure><figure class="ph rv"><img src="media/V2Passport.webp" alt="Passport open like a book" loading="lazy" width="390" height="844"><figcaption>Passport</figcaption></figure></div></div></section>
+
+<section class="chap" id="flights"><div class="wrap">
+<div class="txt rv wide4"><p class="eb"><span>06</span>Flights</p><h2>Book from the trip wallet, split the cost</h2><p class="lead">Seats are held and everyone chips in. Whoever hasn’t paid gets a private nudge with an option to pay in parts. Once it’s full, In books all six.</p></div>
+<div class="row4"><figure class="ph rv"><img src="media/V2Flight.webp" alt="Pick the trip wallet" loading="lazy" width="390" height="844"><figcaption>Pay with the wallet</figcaption></figure><figure class="ph rv"><img src="media/V2Split.webp" alt="Payments arrive" loading="lazy" width="390" height="844"><figcaption>“Done by” each person</figcaption></figure><figure class="ph rv"><img src="media/V2SplitKabir.webp" alt="Kabir asked privately" loading="lazy" width="390" height="844"><figcaption>Kabir, privately</figcaption></figure><figure class="ph rv"><img src="media/V2BookedSide.webp" alt="Boarding pass for everyone" loading="lazy" width="390" height="844"><figcaption>Passes for all six</figcaption></figure></div></div></section>
+
+<section class="band"><div class="wrap">
+<p class="eb">Card types inside the app</p><h2 class="xl">Each kind of answer gets its own card</h2>
+<div class="g3">
+<div class="card rv"><span class="n">01</span><h4>Slide stack</h4><p>Compare places side by side, swipe through</p></div>
+<div class="card rv"><span class="n">02</span><h4>Pick chips</h4><p>Say how you feel without typing</p></div>
+<div class="card rv"><span class="n">03</span><h4>Reassure rows</h4><p>One row per worry, with what In will do</p></div>
+<div class="card rv"><span class="n">04</span><h4>Step card</h4><p>One task at a time, with progress</p></div>
+<div class="card rv"><span class="n">05</span><h4>Wallet</h4><p>Money in, who paid, who’s left</p></div>
+<div class="card rv"><span class="n">06</span><h4>Ticket</h4><p>Faces down the side, one pass each</p></div>
+</div></div></section>
+
+<section class="chap" id="chrome"><div class="wrap">
+<p class="eb">Chrome extension</p><h2 class="xl">In on any webpage</h2>
+<p class="lead">Select a line on a travel blog, ask In what it thinks of the place that month, and send the answer to the WhatsApp group and the trip thread.</p>
+<div class="webs">
+<figure class="rv"><img src="media/V2WebSelect.webp" alt="Selecting text with Ask In" loading="lazy"><figcaption>Select and ask</figcaption></figure>
+<figure class="rv"><img src="media/V2WebAsk.webp" alt="In analyses the destination" loading="lazy"><figcaption>Checked against the trip</figcaption></figure>
+<figure class="rv"><img src="media/V2WebShare.webp" alt="Sent to WhatsApp and the app" loading="lazy"><figcaption>Sent to the gang</figcaption></figure>
+</div></div></section>
+
+<section class="dark"><div class="wrap">
+<p class="eb">What holds it together</p><h2 class="xl">Four rules In never breaks</h2>
+<div class="g2">
+<div class="dcard rv"><h4>Nobody gets called out</h4><p>Money, worries and late replies go one to one</p></div>
+<div class="dcard rv"><h4>The group hears outcomes</h4><p>Decisions land in the chat, the workings don’t</p></div>
+<div class="dcard rv"><h4>Same chat everywhere</h4><p>WhatsApp and the app stay in sync</p></div>
+<div class="dcard rv"><h4>Private by default</h4><p>Documents and payments are yours alone</p></div>
+</div></div></section>
+
+<footer><div class="wrap foot"><svg viewBox="-6 -10 380 210" width="90" role="img" aria-label="In" style="display:block;overflow:visible"><path fill="#1F1F1F" fill-rule="evenodd" d="M91.5 191.1C83.7 189.2 75.3 182.0 71.6 174.1C68.4 167.1 68.6 152.8 72.2 144.2C76.4 134.1 81.0 127.2 89.8 117.9C103.1 103.9 124.8 88.9 142.2 81.8C148.8 79.1 150.0 78.2 150.0 76.3C150.0 75.0 148.9 72.8 147.5 71.5C141.4 65.3 126.1 70.8 91.3 91.3C66.4 106.1 47.3 113.8 28.7 116.6C19.2 118.0 10.5 117.5 6.7 115.4C1.2 112.3 -1.2 106.3 1.0 101.1C3.5 95.0 4.7 94.6 22.8 93.9C50.3 92.8 59.6 89.5 92.5 69.5C119.1 53.4 133.3 47.3 147.0 46.3C156.0 45.7 161.2 46.9 166.9 51.1C171.3 54.2 176.0 62.3 176.0 66.8C176.0 69.9 177.5 69.6 189.2 64.5C201.8 58.9 206.5 57.7 211.3 59.1C217.1 60.7 219.0 64.0 219.0 72.4L219.0 79.5L228.0 70.8C239.3 59.9 245.5 56.6 256.1 56.2C262.2 55.9 264.5 56.2 267.6 57.8C278.4 63.3 280.7 71.3 279.2 97.5C277.8 122.4 279.4 128.2 288.3 129.7C298.2 131.3 317.8 114.6 334.5 90.5C346.3 73.5 348.3 71.3 353.3 69.9C362.3 67.5 368.9 72.7 367.5 81.1C366.1 89.4 349.6 111.4 331.9 128.5C319.4 140.5 308.6 148.5 298.2 153.2C288.8 157.6 276.8 158.3 269.2 155.0C262.7 152.2 257.1 146.1 253.9 138.3C251.7 132.9 251.6 130.9 251.2 108.3C250.8 82.7 250.5 81.1 246.1 82.5C242.6 83.6 232.2 95.8 226.5 105.4C223.5 110.6 216.7 123.6 211.5 134.3C203.2 151.4 201.6 154.1 198.3 156.1C195.7 157.8 193.1 158.5 190.1 158.4C186.3 158.3 185.2 157.7 182.2 154.5C178.9 150.9 178.8 150.5 179.3 144.6C179.6 141.3 182.6 130.0 185.9 119.6C192.0 100.7 195.5 86.6 194.5 85.0C194.2 84.6 190.1 85.4 185.3 86.9C177.0 89.4 176.5 89.8 176.2 92.5C174.8 107.2 168.5 128.2 161.4 142.0C144.1 175.8 114.4 196.6 91.5 191.1Z M112.3 164.3C120.3 160.2 131.4 147.1 137.9 134.2C141.6 126.9 147.5 109.6 148.5 103.1L149.2 98.7L142.4 102.5C129.9 109.3 121.6 115.4 112.4 124.5C105.0 131.9 102.5 135.1 99.0 142.2C93.0 154.3 93.2 162.7 99.4 165.9C102.0 167.2 108.2 166.5 112.3 164.3Z"></path><path class="dia" fill="#1F1F1F" d="M163.5 -7 C168 -7 187 12 187 16.5 C187 21 168 40 163.5 40 C159 40 140 21 140 16.5 C140 12 159 -7 163.5 -7 Z"></path></svg><p>Next: motion and micro-interactions — card arrivals, the thinking state, the wallet filling up and the passes dealing out.</p></div></footer>
+</body>
+</html>
