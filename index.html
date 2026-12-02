@@ -8,6 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&display=swap" rel="stylesheet">
 <style>
+.pframe{margin-top:44px;height:900px;border-radius:22px;overflow:hidden;background:#F4F4F2}.pframe iframe{width:100%;height:100%;border:0;display:block}
+@media (max-width:980px){.pframe{display:none}}
+.cta.ghost{background:#fff;color:#1F1F1F;box-shadow:inset 0 0 0 1px #DCDCDE;margin-left:8px}
+
 .fb{margin-top:40px;border-top:1px solid #EDEDEF}.fbr{display:grid;grid-template-columns:340px 1fr;gap:32px;padding:24px 0;border-bottom:1px solid #EDEDEF}.fbr .was{color:#8E8E93;font-size:18px}.fbr .now{font-size:20px;font-weight:500}
 .fr{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}.frb{margin-top:28px}.frb p{font-size:18px;line-height:1.55;color:#3A3A3C;margin-top:6px;max-width:460px}
 .lab{font-size:13px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:#8E8E93}
@@ -81,13 +85,13 @@ els.forEach(e=>io.observe(e))});
 </script>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><svg viewBox="-6 -10 380 210" width="64" role="img" aria-label="In" style="display:block;overflow:visible"><path fill="#1F1F1F" fill-rule="evenodd" d="M91.5 191.1C83.7 189.2 75.3 182.0 71.6 174.1C68.4 167.1 68.6 152.8 72.2 144.2C76.4 134.1 81.0 127.2 89.8 117.9C103.1 103.9 124.8 88.9 142.2 81.8C148.8 79.1 150.0 78.2 150.0 76.3C150.0 75.0 148.9 72.8 147.5 71.5C141.4 65.3 126.1 70.8 91.3 91.3C66.4 106.1 47.3 113.8 28.7 116.6C19.2 118.0 10.5 117.5 6.7 115.4C1.2 112.3 -1.2 106.3 1.0 101.1C3.5 95.0 4.7 94.6 22.8 93.9C50.3 92.8 59.6 89.5 92.5 69.5C119.1 53.4 133.3 47.3 147.0 46.3C156.0 45.7 161.2 46.9 166.9 51.1C171.3 54.2 176.0 62.3 176.0 66.8C176.0 69.9 177.5 69.6 189.2 64.5C201.8 58.9 206.5 57.7 211.3 59.1C217.1 60.7 219.0 64.0 219.0 72.4L219.0 79.5L228.0 70.8C239.3 59.9 245.5 56.6 256.1 56.2C262.2 55.9 264.5 56.2 267.6 57.8C278.4 63.3 280.7 71.3 279.2 97.5C277.8 122.4 279.4 128.2 288.3 129.7C298.2 131.3 317.8 114.6 334.5 90.5C346.3 73.5 348.3 71.3 353.3 69.9C362.3 67.5 368.9 72.7 367.5 81.1C366.1 89.4 349.6 111.4 331.9 128.5C319.4 140.5 308.6 148.5 298.2 153.2C288.8 157.6 276.8 158.3 269.2 155.0C262.7 152.2 257.1 146.1 253.9 138.3C251.7 132.9 251.6 130.9 251.2 108.3C250.8 82.7 250.5 81.1 246.1 82.5C242.6 83.6 232.2 95.8 226.5 105.4C223.5 110.6 216.7 123.6 211.5 134.3C203.2 151.4 201.6 154.1 198.3 156.1C195.7 157.8 193.1 158.5 190.1 158.4C186.3 158.3 185.2 157.7 182.2 154.5C178.9 150.9 178.8 150.5 179.3 144.6C179.6 141.3 182.6 130.0 185.9 119.6C192.0 100.7 195.5 86.6 194.5 85.0C194.2 84.6 190.1 85.4 185.3 86.9C177.0 89.4 176.5 89.8 176.2 92.5C174.8 107.2 168.5 128.2 161.4 142.0C144.1 175.8 114.4 196.6 91.5 191.1Z M112.3 164.3C120.3 160.2 131.4 147.1 137.9 134.2C141.6 126.9 147.5 109.6 148.5 103.1L149.2 98.7L142.4 102.5C129.9 109.3 121.6 115.4 112.4 124.5C105.0 131.9 102.5 135.1 99.0 142.2C93.0 154.3 93.2 162.7 99.4 165.9C102.0 167.2 108.2 166.5 112.3 164.3Z"></path><path class="dia" fill="#1F1F1F" d="M163.5 -7 C168 -7 187 12 187 16.5 C187 21 168 40 163.5 40 C159 40 140 21 140 16.5 C140 12 159 -7 163.5 -7 Z"></path></svg><nav><a href="#framing">Framing</a><a href="#journey">Journey</a><a href="#ai">AI model</a><a href="#growth">Growth</a><a href="#prototype">Prototype</a></nav></div></header>
+<header class="top"><div class="wrap bar"><svg viewBox="-6 -10 380 210" width="64" role="img" aria-label="In" style="display:block;overflow:visible"><path fill="#1F1F1F" fill-rule="evenodd" d="M91.5 191.1C83.7 189.2 75.3 182.0 71.6 174.1C68.4 167.1 68.6 152.8 72.2 144.2C76.4 134.1 81.0 127.2 89.8 117.9C103.1 103.9 124.8 88.9 142.2 81.8C148.8 79.1 150.0 78.2 150.0 76.3C150.0 75.0 148.9 72.8 147.5 71.5C141.4 65.3 126.1 70.8 91.3 91.3C66.4 106.1 47.3 113.8 28.7 116.6C19.2 118.0 10.5 117.5 6.7 115.4C1.2 112.3 -1.2 106.3 1.0 101.1C3.5 95.0 4.7 94.6 22.8 93.9C50.3 92.8 59.6 89.5 92.5 69.5C119.1 53.4 133.3 47.3 147.0 46.3C156.0 45.7 161.2 46.9 166.9 51.1C171.3 54.2 176.0 62.3 176.0 66.8C176.0 69.9 177.5 69.6 189.2 64.5C201.8 58.9 206.5 57.7 211.3 59.1C217.1 60.7 219.0 64.0 219.0 72.4L219.0 79.5L228.0 70.8C239.3 59.9 245.5 56.6 256.1 56.2C262.2 55.9 264.5 56.2 267.6 57.8C278.4 63.3 280.7 71.3 279.2 97.5C277.8 122.4 279.4 128.2 288.3 129.7C298.2 131.3 317.8 114.6 334.5 90.5C346.3 73.5 348.3 71.3 353.3 69.9C362.3 67.5 368.9 72.7 367.5 81.1C366.1 89.4 349.6 111.4 331.9 128.5C319.4 140.5 308.6 148.5 298.2 153.2C288.8 157.6 276.8 158.3 269.2 155.0C262.7 152.2 257.1 146.1 253.9 138.3C251.7 132.9 251.6 130.9 251.2 108.3C250.8 82.7 250.5 81.1 246.1 82.5C242.6 83.6 232.2 95.8 226.5 105.4C223.5 110.6 216.7 123.6 211.5 134.3C203.2 151.4 201.6 154.1 198.3 156.1C195.7 157.8 193.1 158.5 190.1 158.4C186.3 158.3 185.2 157.7 182.2 154.5C178.9 150.9 178.8 150.5 179.3 144.6C179.6 141.3 182.6 130.0 185.9 119.6C192.0 100.7 195.5 86.6 194.5 85.0C194.2 84.6 190.1 85.4 185.3 86.9C177.0 89.4 176.5 89.8 176.2 92.5C174.8 107.2 168.5 128.2 161.4 142.0C144.1 175.8 114.4 196.6 91.5 191.1Z M112.3 164.3C120.3 160.2 131.4 147.1 137.9 134.2C141.6 126.9 147.5 109.6 148.5 103.1L149.2 98.7L142.4 102.5C129.9 109.3 121.6 115.4 112.4 124.5C105.0 131.9 102.5 135.1 99.0 142.2C93.0 154.3 93.2 162.7 99.4 165.9C102.0 167.2 108.2 166.5 112.3 164.3Z"></path><path class="dia" fill="#1F1F1F" d="M163.5 -7 C168 -7 187 12 187 16.5 C187 21 168 40 163.5 40 C159 40 140 21 140 16.5 C140 12 159 -7 163.5 -7 Z"></path></svg><nav><a href="#framing">Framing</a><a href="#journey">Journey</a><a href="#ai">AI model</a><a href="#growth">Growth</a><a href="#prototype">Try it</a></nav></div></header>
 
 <section class="hero"><div class="wrap heroin">
 <div class="htxt rv"><p class="eb">Product design · group travel · Dec 2026</p>
 <h1>Group trips, planned where the group already talks</h1>
 <p class="lead">In is an AI trip planner that lives in your WhatsApp group. It invites, reads the room, settles money talks in private, sorts visas and books flights. The app holds everything a chat can’t.</p>
-<a class="cta" href="#journey">See the journey ↓</a></div>
+<a class="cta" href="#journey">See the journey ↓</a><a class="cta ghost" href="app/">Try the prototype</a></div>
 <div class="fan">
 <img class="f1" src="shots/V2Picks.webp" alt="Place picks in the In app">
 <img class="f3" src="shots/V2BookedSide.webp" alt="Boarding pass for everyone">
@@ -221,10 +225,10 @@ els.forEach(e=>io.observe(e))});
 </div></section>
 
 <section class="dark" id="prototype"><div class="wrap">
-<p class="eb">Working prototype</p><h2 class="xl">Click through every flow</h2>
-<p class="lead">Every screen is linked, and the top row runs a live simulation of the most important interaction: In taking a conflict private and bringing back an outcome.</p>
-<a class="cta light" href="https://claude.ai/artifact/JXo4pEJPRVK1B27eb4E6LP">Open the prototype →</a>
-<img class="wide rv" src="shots/V2Sim.webp" alt="Simulation of the group chat with In’s private chats beside it" loading="lazy">
+<p class="eb">Working prototype</p><h2 class="xl">Try the In app</h2>
+<p class="lead">The real screens, running in the browser. Tap inside the phone to move through a flow, or jump to any moment from the list. The live simulation and the Chrome extension are in there too.</p>
+<a class="cta light" href="app/">Open the prototype full screen →</a>
+<div class="pframe rv"><iframe src="app/#V2Home" title="In working prototype" loading="lazy"></iframe></div>
 </div></section>
 <section class="dark"><div class="wrap">
 <p class="eb">What holds it together</p><h2 class="xl">Four rules In never breaks</h2>
