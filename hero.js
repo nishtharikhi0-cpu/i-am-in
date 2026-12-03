@@ -3,18 +3,18 @@ const R=document.documentElement,intro=document.getElementById('intro'),reduce=m
 let seen=false;try{seen=sessionStorage.getItem('inIntro')==='1'}catch(e){}
 function ready(){R.classList.add('ready');startPhone()}
 function finish(){if(R.classList.contains('introdone'))return;R.classList.add('introdone');R.classList.remove('intro');try{sessionStorage.setItem('inIntro','1')}catch(e){}
-  setTimeout(ready,120);setTimeout(()=>intro&&intro.remove(),800)}
+  setTimeout(ready,120);setTimeout(()=>intro&&intro.remove(),1200)}
 if(!intro||reduce||seen){intro&&intro.remove();R.classList.add('introdone');ready()}
 else{
   R.classList.add('intro');
   // zoom far enough that the glass covers the whole viewport
   const g=()=>{const w=296*.634,h=400*.654;return Math.max(innerWidth/w,innerHeight/h)*1.25};
   intro.style.setProperty('--z',g().toFixed(2));
-  const t=[setTimeout(()=>intro.classList.add('open'),450),setTimeout(()=>intro.classList.add('zoom'),1900),setTimeout(finish,3100)];
+  const t=[setTimeout(()=>intro.classList.add('open'),800),setTimeout(()=>intro.classList.add('zoom'),3300),setTimeout(finish,4900)];
   const skip=()=>{t.forEach(clearTimeout);finish()};
   document.getElementById('iskip').onclick=skip;
   addEventListener('keydown',e=>{if(e.key==='Escape')skip()},{once:true});
-  setTimeout(finish,6000);
+  setTimeout(finish,8000);
 }
 // the one screen: live home screen of the app inside the iPhone
 function startPhone(){const scr=document.getElementById('scr');if(!scr||scr.dataset.on)return;scr.dataset.on=1;
