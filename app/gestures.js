@@ -114,6 +114,19 @@ function composer(){const ph=[...d.querySelectorAll('span')].find(s=>/^(Say some
 // ---- Links that go nowhere get a word instead of silence ----
 function deadlinks(){d.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();css();let t=d.querySelector('.gtoast');if(!t){t=d.createElement('div');t.className='gtoast';d.body.appendChild(t)}t.textContent='Not in this prototype. Try the highlighted path';t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1600)},true)}
 
-const run=()=>{deadlinks();composer();const AV=['V2Connect','V2Synced','V2Trip','V2WhatsApp','V2WAAsk','V2WAWhere','V2WAChat','V2WAInfer','V2WAPoll','V2WAConflict','V2WAKabir','V2WAResolved','V2WAMissed','V2WADM','V2WADM2','V2WAVisa','V2WAArjun','V2WADev','V2WAArjunWhy','V2WAWallet'];if((VIDEO?AV:AV.slice(0,3)).includes(id))arrive();else w.__arrived=true;if(id==='V2Explore')explore();if(id==='V2Picks')picks();if(id==='V2BookedSide')passes()};
+
+// ---- Folders: the pocket tips forward, the papers rise, then the folder opens into its screen ----
+function folders(){d.querySelectorAll('a.fold').forEach(f=>f.addEventListener('click',e=>{if(w.__drag)return;e.preventDefault();e.stopImmediatePropagation();if(f.classList.contains('opening'))return;
+ f.classList.add('opening');SND('tap');const href=f.getAttribute('href');const r=f.querySelector('.fbox').getBoundingClientRect();
+ setTimeout(()=>{SND('swipe');let done=false;try{if(top!==window&&top.__go){top.__go(href,'zoom',{top:r.top,left:r.left,right:r.right,bottom:r.bottom});done=true}}catch(_){}
+  if(!done)location.href=href;setTimeout(()=>f.classList.remove('opening'),900)},480)},true))}
+// ---- Visa form: In fills each field, one after another ----
+async function vform(){const fs=[...d.querySelectorAll('.fv[data-v]')];if(!fs.length)return;const tags=[...d.querySelectorAll('.fsrc')];
+ fs.forEach(f=>f.textContent='');tags.forEach(t=>{t.style.opacity=0;t.style.transform='scale(.7)';t.style.transition='opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)'});
+ await wait(window!==top?900:400);
+ for(let i=0;i<fs.length;i++){const v=fs[i].dataset.v;for(let j=1;j<=v.length;j++){fs[i].textContent=v.slice(0,j);if(j%2)SND('key');await wait(22)}
+  if(tags[i]){tags[i].style.opacity=1;tags[i].style.transform='none';SND('pop')}await wait(180)}
+ w.__arrived=true}
+const run=()=>{deadlinks();folders();if(id==='V2VisaForm'){vform();}composer();const AV=['V2Connect','V2Synced','V2Trip','V2WhatsApp','V2WAAsk','V2WAWhere','V2WAChat','V2WAInfer','V2WAPoll','V2WAConflict','V2WAKabir','V2WAResolved','V2WAMissed','V2WADM','V2WADM2','V2WAVisa','V2WAArjun','V2WADev','V2WAArjunWhy','V2WAWallet','V2WAWalletOpen','V2WADevCard','V2WABookedGroup','V2Cards'];if((VIDEO?AV:AV.slice(0,3)).includes(id))arrive();else if(id!=='V2VisaForm')w.__arrived=true;if(id==='V2Explore')explore();if(id==='V2Picks')picks();if(id==='V2BookedSide')passes()};
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',run);else run();
 })();
