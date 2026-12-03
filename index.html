@@ -73,6 +73,69 @@ h4{font-size:17px;font-weight:600}
 .tdots{display:flex;gap:4px}.tdots i{width:5px;height:5px;border-radius:3px;background:#D9D9DC;transition:width .4s cubic-bezier(.32,.72,0,1),background .3s}.tdots i.on{width:16px;background:#1F1F1F}
 .hero h1{font-size:clamp(42px,5.2vw,70px);letter-spacing:-1.8px}
 .tdots i{cursor:pointer}
+
+/* intro: the window opens into the sky */
+#intro{display:none}
+.js #intro{display:flex;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;background:#FAFAF8;flex-direction:column;gap:28px;transition:opacity .7s ease}
+.js.introdone #intro{opacity:0;pointer-events:none}
+.js.intro,.js.intro body{overflow:hidden}
+.iw{position:relative;width:296px;height:400px;transform-origin:50% 49.9%;transition:transform 1.3s cubic-bezier(.65,0,.35,1);filter:drop-shadow(0 30px 40px rgba(0,0,0,.16))}
+.glass{position:absolute;left:18.4%;top:17.2%;width:63.4%;height:65.4%;border-radius:30%/22%;overflow:hidden;background:#9CC4EA;box-shadow:inset 0 0 20px rgba(20,30,50,.3)}
+.glass img{position:absolute;left:-60%;top:-30%;width:220%;height:160%;object-fit:cover;transform:scale(1.15);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
+.drift{position:absolute;inset:0;background:radial-gradient(40% 25% at 30% 60%,rgba(255,255,255,.7),transparent 70%),radial-gradient(30% 20% at 75% 35%,rgba(255,255,255,.55),transparent 70%);animation:drift 6s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(-18%)}}
+.ishade{position:absolute;inset:0;background:linear-gradient(180deg,#F6F5F2,#ECEBE7 70%,#E2E1DC);transition:transform 1.15s cubic-bezier(.7,0,.2,1)}
+.ishade::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 14px,rgba(0,0,0,.03) 14px 15px)}
+.ishade::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(180deg,#fff,#DCDBD6);box-shadow:0 3px 6px rgba(0,0,0,.18)}
+.ishade i{position:absolute;left:50%;bottom:18px;width:40px;height:6px;margin-left:-20px;border-radius:3px;background:#D3D2CD;box-shadow:inset 0 1px 1px rgba(0,0,0,.18);z-index:1}
+.frame{position:absolute;inset:0;width:100%;height:100%;transition:opacity .45s ease .55s}
+.ilogo{transition:opacity .4s,transform .4s}
+.iskip{position:absolute;right:28px;bottom:28px;height:36px;padding:0 16px;border-radius:18px;border:0;background:rgba(0,0,0,.06);font:500 13px Figtree,sans-serif;color:#1F1F1F;cursor:pointer;transition:opacity .3s}
+#intro.open .ishade{transform:translateY(-104%)}
+#intro.open .glass img{transform:scale(1)}
+#intro.zoom .iw{transform:scale(var(--z,10))}
+#intro.zoom .frame{opacity:0}
+#intro.zoom .ilogo,#intro.zoom .iskip{opacity:0;transform:translateY(10px)}
+/* hero: light sky, text left, one screen with app UI around it */
+.hero{position:relative;overflow:hidden;background:#fff}
+.sky{position:absolute;inset:0;background:url(sky.webp) center/cover;opacity:.2;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.7),rgba(255,255,255,0) 60%)}
+.heroin{position:relative}
+.stage{position:relative;height:720px;display:block;padding:0}
+.stage .iphone{position:absolute;left:50%;top:50%;margin:calc((844px*var(--s) + 24px)/-2) 0 0 calc((390px*var(--s) + 24px)/-2);animation:none}
+.ui{position:absolute;z-index:3;font-family:Figtree,sans-serif;font-size:13px;color:#1F1F1F;background:#fff;border-radius:18px;box-shadow:0 0 0 1px rgba(0,0,0,.04),0 18px 34px -18px rgba(0,0,0,.28)}
+.ut{font-family:'Bricolage Grotesque',Figtree,sans-serif;font-weight:500;font-size:15px;letter-spacing:-.2px;margin-bottom:6px}
+.av{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none}
+.vs{font-style:normal;height:20px;border-radius:10px;padding:0 8px;font-size:11px;font-weight:500;display:inline-flex;align-items:center;white-space:nowrap}
+.vs.ok{background:#E9F6EC;color:#2E7D46}.vs.need{background:#FDEEE6;color:#B4521C}.vs.no{background:#F3F3F4;color:#8E8E93}
+.u1{left:-60px;top:120px;width:200px;padding:12px 14px}
+.ur{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #F0F0F2}.ur span{flex:1;font-weight:500}
+.u2{left:-40px;top:400px;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:16px;font-size:12px;color:#6E6E73}
+.lock{width:10px;height:8px;border:1.6px solid #8E8E93;border-radius:2.5px;position:relative;margin-top:4px}.lock::before{content:"";position:absolute;left:0;top:-7px;width:5px;height:6px;border:1.6px solid #8E8E93;border-bottom:0;border-radius:4px 4px 0 0}
+.ring{padding:1.5px;border-radius:22px;background:conic-gradient(from var(--a),#F28A3F,#B4B3F6,#8E98F2,#E8642C,#F28A3F);animation:ring 7s linear infinite}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes ring{to{--a:360deg}}
+.ringin{background:#fff;border-radius:20.5px;padding:12px 14px}
+.u3{left:-50px;bottom:56px;width:230px}
+.vr{display:flex;align-items:center;gap:8px;margin-top:8px}.vr span:nth-child(2){flex:1;font-weight:500}
+.rd{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #C7C7CC;flex:none}.rd.on{box-shadow:inset 0 0 0 5px #1F1F1F}
+.stk{display:flex}.stk .av{width:18px;height:18px;margin-left:-5px;box-shadow:0 0 0 1.5px #fff}
+.br{height:4px;border-radius:2px;background:#EFEFF1;margin:6px 0 0 24px;overflow:hidden}.br span{display:block;height:100%;background:#1F1F1F;border-radius:2px}
+.u4{right:-70px;top:70px;width:236px;display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:16px 16px 16px 6px;font-size:13.5px;line-height:1.35}
+.u4 b{display:block;font-size:11.5px;font-weight:500;color:#8E8E93;margin-bottom:2px}.orb{width:28px;height:28px;flex:none}
+.u5{right:-60px;top:350px;display:flex;align-items:baseline;gap:8px;padding:12px 14px}.u5 .mu{font-size:12px;color:#8E8E93}.u5 s{color:#A1A1A6;font-size:12px}.u5 b{font-family:'Bricolage Grotesque',Figtree,sans-serif;font-weight:500;font-size:22px;letter-spacing:-.4px}
+.u6{right:-64px;bottom:120px;width:200px;padding:12px 14px;background:#1F1F1F;color:#fff}
+.tk{display:flex;align-items:center;justify-content:space-between;font-family:'Bricolage Grotesque',Figtree,sans-serif}.tk b{font-weight:500;font-size:24px;letter-spacing:-.5px}.pl{opacity:.6}
+.tm{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:#B8B8BC;border-top:1px dashed rgba(255,255,255,.2);padding-top:8px}
+.u7{left:-30px;top:76px;background:transparent;box-shadow:none}.u7 .vs{height:26px;padding:0 12px;font-size:12px;box-shadow:0 10px 20px -12px rgba(0,0,0,.3)}
+.fl{will-change:transform;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .ui{opacity:0;translate:0 14px;transition:opacity .6s ease,translate .7s cubic-bezier(.32,.72,0,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.js.ready .ui{opacity:1;translate:0 0}
+.js .stage .iphone{opacity:0;translate:0 24px;transition:opacity .7s ease,translate .9s cubic-bezier(.32,.72,0,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.js.ready .stage .iphone{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.js #intro{display:none}.ring,.drift{animation:none}.js .ui,.js .stage .iphone{opacity:1;translate:none;transition:none}}
+@media (max-width:980px){.stage{height:600px}.ui{display:none}}
+
 .tplay{width:26px;height:26px;border-radius:13px;border:0;background:#F3F3F4;font-size:9px;color:#1F1F1F;cursor:pointer}
 .band{padding:110px 0;background:#F7F7F6}
 .chap{padding:110px 0;border-top:1px solid #F0F0F2}
@@ -114,21 +177,25 @@ els.forEach(e=>io.observe(e))});
 </script>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="iw" id="iw"><div class="glass"><img src="sky.webp" alt=""><span class="drift"></span><span class="ishade"><i></i></span></div><img class="frame" src="window.webp" alt=""></div><div class="ilogo"><svg viewBox="-6 -10 380 210" width="54" role="img" aria-label="In" style="display:block;overflow:visible"><path fill="#1F1F1F" fill-rule="evenodd" d="M91.5 191.1C83.7 189.2 75.3 182.0 71.6 174.1C68.4 167.1 68.6 152.8 72.2 144.2C76.4 134.1 81.0 127.2 89.8 117.9C103.1 103.9 124.8 88.9 142.2 81.8C148.8 79.1 150.0 78.2 150.0 76.3C150.0 75.0 148.9 72.8 147.5 71.5C141.4 65.3 126.1 70.8 91.3 91.3C66.4 106.1 47.3 113.8 28.7 116.6C19.2 118.0 10.5 117.5 6.7 115.4C1.2 112.3 -1.2 106.3 1.0 101.1C3.5 95.0 4.7 94.6 22.8 93.9C50.3 92.8 59.6 89.5 92.5 69.5C119.1 53.4 133.3 47.3 147.0 46.3C156.0 45.7 161.2 46.9 166.9 51.1C171.3 54.2 176.0 62.3 176.0 66.8C176.0 69.9 177.5 69.6 189.2 64.5C201.8 58.9 206.5 57.7 211.3 59.1C217.1 60.7 219.0 64.0 219.0 72.4L219.0 79.5L228.0 70.8C239.3 59.9 245.5 56.6 256.1 56.2C262.2 55.9 264.5 56.2 267.6 57.8C278.4 63.3 280.7 71.3 279.2 97.5C277.8 122.4 279.4 128.2 288.3 129.7C298.2 131.3 317.8 114.6 334.5 90.5C346.3 73.5 348.3 71.3 353.3 69.9C362.3 67.5 368.9 72.7 367.5 81.1C366.1 89.4 349.6 111.4 331.9 128.5C319.4 140.5 308.6 148.5 298.2 153.2C288.8 157.6 276.8 158.3 269.2 155.0C262.7 152.2 257.1 146.1 253.9 138.3C251.7 132.9 251.6 130.9 251.2 108.3C250.8 82.7 250.5 81.1 246.1 82.5C242.6 83.6 232.2 95.8 226.5 105.4C223.5 110.6 216.7 123.6 211.5 134.3C203.2 151.4 201.6 154.1 198.3 156.1C195.7 157.8 193.1 158.5 190.1 158.4C186.3 158.3 185.2 157.7 182.2 154.5C178.9 150.9 178.8 150.5 179.3 144.6C179.6 141.3 182.6 130.0 185.9 119.6C192.0 100.7 195.5 86.6 194.5 85.0C194.2 84.6 190.1 85.4 185.3 86.9C177.0 89.4 176.5 89.8 176.2 92.5C174.8 107.2 168.5 128.2 161.4 142.0C144.1 175.8 114.4 196.6 91.5 191.1Z M112.3 164.3C120.3 160.2 131.4 147.1 137.9 134.2C141.6 126.9 147.5 109.6 148.5 103.1L149.2 98.7L142.4 102.5C129.9 109.3 121.6 115.4 112.4 124.5C105.0 131.9 102.5 135.1 99.0 142.2C93.0 154.3 93.2 162.7 99.4 165.9C102.0 167.2 108.2 166.5 112.3 164.3Z"></path><path class="dia" fill="#1F1F1F" d="M163.5 -7 C168 -7 187 12 187 16.5 C187 21 168 40 163.5 40 C159 40 140 21 140 16.5 C140 12 159 -7 163.5 -7 Z"></path></svg></div><button type="button" class="iskip" id="iskip">Skip</button></div>
 <header class="top"><div class="wrap bar"><svg viewBox="-6 -10 380 210" width="64" role="img" aria-label="In" style="display:block;overflow:visible"><path fill="#1F1F1F" fill-rule="evenodd" d="M91.5 191.1C83.7 189.2 75.3 182.0 71.6 174.1C68.4 167.1 68.6 152.8 72.2 144.2C76.4 134.1 81.0 127.2 89.8 117.9C103.1 103.9 124.8 88.9 142.2 81.8C148.8 79.1 150.0 78.2 150.0 76.3C150.0 75.0 148.9 72.8 147.5 71.5C141.4 65.3 126.1 70.8 91.3 91.3C66.4 106.1 47.3 113.8 28.7 116.6C19.2 118.0 10.5 117.5 6.7 115.4C1.2 112.3 -1.2 106.3 1.0 101.1C3.5 95.0 4.7 94.6 22.8 93.9C50.3 92.8 59.6 89.5 92.5 69.5C119.1 53.4 133.3 47.3 147.0 46.3C156.0 45.7 161.2 46.9 166.9 51.1C171.3 54.2 176.0 62.3 176.0 66.8C176.0 69.9 177.5 69.6 189.2 64.5C201.8 58.9 206.5 57.7 211.3 59.1C217.1 60.7 219.0 64.0 219.0 72.4L219.0 79.5L228.0 70.8C239.3 59.9 245.5 56.6 256.1 56.2C262.2 55.9 264.5 56.2 267.6 57.8C278.4 63.3 280.7 71.3 279.2 97.5C277.8 122.4 279.4 128.2 288.3 129.7C298.2 131.3 317.8 114.6 334.5 90.5C346.3 73.5 348.3 71.3 353.3 69.9C362.3 67.5 368.9 72.7 367.5 81.1C366.1 89.4 349.6 111.4 331.9 128.5C319.4 140.5 308.6 148.5 298.2 153.2C288.8 157.6 276.8 158.3 269.2 155.0C262.7 152.2 257.1 146.1 253.9 138.3C251.7 132.9 251.6 130.9 251.2 108.3C250.8 82.7 250.5 81.1 246.1 82.5C242.6 83.6 232.2 95.8 226.5 105.4C223.5 110.6 216.7 123.6 211.5 134.3C203.2 151.4 201.6 154.1 198.3 156.1C195.7 157.8 193.1 158.5 190.1 158.4C186.3 158.3 185.2 157.7 182.2 154.5C178.9 150.9 178.8 150.5 179.3 144.6C179.6 141.3 182.6 130.0 185.9 119.6C192.0 100.7 195.5 86.6 194.5 85.0C194.2 84.6 190.1 85.4 185.3 86.9C177.0 89.4 176.5 89.8 176.2 92.5C174.8 107.2 168.5 128.2 161.4 142.0C144.1 175.8 114.4 196.6 91.5 191.1Z M112.3 164.3C120.3 160.2 131.4 147.1 137.9 134.2C141.6 126.9 147.5 109.6 148.5 103.1L149.2 98.7L142.4 102.5C129.9 109.3 121.6 115.4 112.4 124.5C105.0 131.9 102.5 135.1 99.0 142.2C93.0 154.3 93.2 162.7 99.4 165.9C102.0 167.2 108.2 166.5 112.3 164.3Z"></path><path class="dia" fill="#1F1F1F" d="M163.5 -7 C168 -7 187 12 187 16.5 C187 21 168 40 163.5 40 C159 40 140 21 140 16.5 C140 12 159 -7 163.5 -7 Z"></path></svg><nav><a href="#framing">Framing</a><a href="#journey">Journey</a><a href="#ai">AI model</a><a href="#growth">Growth</a><a href="#prototype">Try it</a></nav></div></header>
 
-<section class="hero"><div class="wrap heroin">
+<section class="hero"><div class="sky" aria-hidden="true"></div><div class="wrap heroin">
 <div class="htxt rv"><p class="eb">Product design · group travel · Dec 2026</p>
 <h1>Group trips, planned where the group already talks</h1>
 <p class="lead">In is an AI trip planner that lives in your WhatsApp group. It invites, reads the room, settles money talks in private, sorts visas and books flights. The app holds everything a chat can’t.</p>
 <div class="ctas"><a class="cta" href="#journey">See the journey ↓</a><a class="cta ghost" href="app/">Try the prototype</a></div>
 <ul class="hfacts"><li><b>Lives in WhatsApp</b><span>No new group to join</span></li><li><b>Talks one to one</b><span>Money and doubts stay private</span></li><li><b>Six moments</b><span>Invite to boarding pass</span></li></ul></div>
-<div class="stage" aria-label="In app, playing through the trip">
-<div class="glow" aria-hidden="true"></div>
-<div class="note n1" aria-hidden="true"><span class="nwa"></span><span><b>College gang</b>Kabir: ok ok I’m in 😂</span></div>
-<div class="note n2" aria-hidden="true"><span class="nin"></span><span><b>In</b>Meera’s visa is approved ✅</span></div>
-<div class="iphone"><span class="btn b1"></span><span class="btn b2"></span><span class="btn b3"></span><span class="btn b4"></span>
-<div class="scr" id="scr"><img class="poster" src="shots/V2Home.webp" alt="In app home with the plane-window trip card"><span class="tap" id="tap"></span></div><span class="island"></span></div>
-<div class="tourcap"><span id="tcap">Plan a trip</span><span class="tdots" id="tdots"></span><button type="button" class="tplay" id="tplay" aria-label="Pause the tour">❚❚</button></div>
+<div class="stage" id="stage">
+<div class="iphone fl" data-d="6"><span class="btn b1"></span><span class="btn b2"></span><span class="btn b3"></span><span class="btn b4"></span>
+<div class="scr" id="scr"><img class="poster" src="shots/V2Home.webp" alt="In app home with the plane-window trip card"></div><span class="island"></span></div>
+<div class="ui u1 fl" data-d="18" aria-hidden="true"><p class="ut">Who’s in · Dec trip</p><div class="ur"><img class="av" src="app/a/av_riya.webp" alt="" width="22" height="22"><span>Riya</span><i class="vs ok">In</i></div><div class="ur"><img class="av" src="app/a/av_kabir.webp" alt="" width="22" height="22"><span>Kabir</span><i class="vs need">Thinking</i></div><div class="ur"><img class="av" src="app/a/av_zoya.webp" alt="" width="22" height="22"><span>Zoya</span><i class="vs no">No reply</i></div></div>
+<div class="ui u2 fl" data-d="26" aria-hidden="true"><span class="lock"></span>Only you can see this</div>
+<div class="ui u3 ring fl" data-d="14" aria-hidden="true"><div class="ringin"><p class="ut">Where for Dec?</p><div class="vr"><span class="rd on"></span><span>Kyoto and Osaka</span><span class="stk"><img class="av" src="app/a/av_sana.webp" alt="" width="18" height="18"><img class="av" src="app/a/av_arjun.webp" alt="" width="18" height="18"><img class="av" src="app/a/av_meera.webp" alt="" width="18" height="18"></span></div><div class="br"><span style="width:67%"></span></div><div class="vr"><span class="rd"></span><span>Krabi</span><span class="stk"><img class="av" src="app/a/av_kabir.webp" alt="" width="18" height="18"><img class="av" src="app/a/av_zoya.webp" alt="" width="18" height="18"></span></div><div class="br"><span style="width:33%"></span></div></div></div>
+<div class="ui u4 fl" data-d="22" aria-hidden="true"><img class="orb" src="app/a/orb_in_t.webp" alt=""><span><b>In · trip planner</b>Japan’s ahead. Here’s the split 👀</span></div>
+<div class="ui u5 fl" data-d="16" aria-hidden="true"><span class="mu">Everyone’s share</span><s>₹85k</s><b>₹64k</b></div>
+<div class="ui u6 fl" data-d="20" aria-hidden="true"><div class="tk"><b>BLR</b><span class="pl">✈</span><b>KIX</b></div><div class="tm"><span>Seat 21A</span><i class="vs ok">Checked in</i></div></div>
+<div class="ui u7 fl" data-d="30" aria-hidden="true"><i class="vs ok">Visa approved</i></div>
 </div></div></section>
 
 
