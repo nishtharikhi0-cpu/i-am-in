@@ -217,20 +217,25 @@ async function exploreMotion(){const xs=d.querySelector('.xs');if(!xs)return;mcs
  await glide(sx-150,sy,350);await step(0,150);await wait(500);g.classList.remove('on')}
 // 4 · Add to the vote → share in the group: the CTA says what just happened
 function addFlow(){const b=d.querySelector('a.xadd');if(!b||b.__s)return;b.__s=1;mcss();
- const names=[...b.querySelectorAll('.lt span span')].map(s=>s.textContent.replace(/^Add | to the vote$/g,''));
+ const names=(b.dataset.names||'Kyoto').split('|');
  const l2=d.createElement('span');l2.className='lbl2';b.appendChild(l2);
  const sheet=d.createElement('div');sheet.className='xsheet';sheet.innerHTML=`<button type="button" data-a="share"><span class="wa"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm4.4 12.4c-.2.5-1.1 1-1.6 1-.4.1-.9.1-1.5-.1-.3-.1-.8-.3-1.4-.5-2.4-1-4-3.5-4.1-3.6-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.3.5-.3.6-.3h.5c.1 0 .4 0 .6.4l.8 1.9c.1.1.1.3 0 .5l-.3.4-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.6-.1 1.1z"/></svg></span><span>Share in the group<small>College gang on WhatsApp · In posts it</small></span></button><button type="button" data-a="keep"><span class="kp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span><span>Keep exploring<small>Add more places first</small></span></button>`;
- d.querySelector('.ap,body').appendChild(sheet);
- const cur=()=>{const xs=d.querySelector('.xs');return names[Math.max(0,Math.min(names.length-1,Math.round((xs?xs.scrollLeft:0)/264)))]||'Kyoto'};
- const say=(h,bar)=>{l2.innerHTML=h;b.classList.add('alt');if(bar){requestAnimationFrame(()=>{const i=l2.querySelector('.bar');if(i)i.style.width='100%'})}};
- b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(b.__busy)return;b.__busy=1;SND('card');
-  say(`<span class="ck"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#1F1F1F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${cur()} added to the vote`);
-  setTimeout(()=>{sheet.classList.add('on');SND('pop')},450)},true);
+ const host=d.querySelector('.ap,body');host.appendChild(sheet);
+ if(!d.getElementById('xtoastcss')){const st=d.createElement('style');st.id='xtoastcss';st.textContent='.xtoast{position:absolute;left:50%;bottom:104px;z-index:60;display:flex;align-items:center;gap:8px;max-width:310px;padding:11px 16px 11px 12px;border-radius:22px;background:rgba(31,31,31,.94);color:#fff;font:500 14px/1.25 Figtree,sans-serif;box-shadow:0 14px 30px -14px rgba(0,0,0,.55);transform:translate(-50%,24px);opacity:0;transition:transform .42s cubic-bezier(.2,.9,.25,1),opacity .3s;pointer-events:none;white-space:nowrap}.xtoast.on{transform:translate(-50%,0);opacity:1}.xtoast .ck{width:20px;height:20px;border-radius:10px;background:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}';d.head.appendChild(st)}
+ const CK='<span class="ck"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#1F1F1F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+ let tt=null,tim=0;const toast=(t,ms=2200)=>{if(!tt){tt=d.createElement('div');tt.className='xtoast';tt.setAttribute('role','status');host.appendChild(tt)}tt.innerHTML=CK+t;tt.classList.remove('on');void tt.offsetWidth;tt.classList.add('on');clearTimeout(tim);tim=setTimeout(()=>tt.classList.remove('on'),ms)};
+ const xs=d.querySelector('.xs');const idx=()=>Math.max(0,Math.min(names.length-1,Math.round((xs?xs.scrollLeft:0)/264)));
+ let added=-1;
+ const view=on=>{if(on){l2.innerHTML='View group';b.classList.add('alt')}else{b.classList.remove('alt')}};
+ if(xs)xs.addEventListener('scroll',()=>{if(added>=0&&idx()!==added){added=-1;view(false);sheet.classList.remove('on')}},{passive:true});
+ const go=()=>{let done=false;try{if(top!==window&&top.__go){top.__go(b.getAttribute('href').replace('.dc.html','.html'),'push');done=true}}catch(_){}if(!done)location.href=b.getAttribute('href')};
+ b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();
+  if(added>=0&&added===idx()){SND('tap');go();return}
+  added=idx();SND('card');view(true);toast(`${names[added]} added to the vote`,1300);
+  setTimeout(()=>{if(added>=0){sheet.classList.add('on');SND('pop')}},1550)},true);
  sheet.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;e.stopPropagation();sheet.classList.remove('on');
-  if(t.dataset.a==='keep'){SND('tap');setTimeout(()=>{b.classList.remove('alt');b.__busy=0},250);return}
-  SND('send');say(`Sharing in College gang…<span class="bar"></span>`,true);
-  setTimeout(()=>{SND('card');say(`<span class="ck"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#1F1F1F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Shared in College gang`)},1150);
-  setTimeout(()=>{let done=false;try{if(top!==window&&top.__go){top.__go('V2Picks.html','push');done=true}}catch(_){}if(!done)location.href=b.getAttribute('href');setTimeout(()=>{b.classList.remove('alt');b.__busy=0},800)},2200)})}
+  if(t.dataset.a==='keep'){SND('tap');return}
+  SND('send');toast('Shared in College gang');setTimeout(go,1400)})}
 
 // ---- Passport: tabs move the book. The book closes and slides out left, the eVISA or the stamps book slides in from the right ----
 function passportTabs(){const tabs=[...d.querySelectorAll('.ptab[data-tab]')];if(!tabs.length)return;const book=d.querySelector('#pnl-photo .book');let cur='photo';const order=['photo','evisa','stamps'];
@@ -242,7 +247,12 @@ function passportTabs(){const tabs=[...d.querySelectorAll('.ptab[data-tab]')];if
   if(k==='photo'){await wait(480);book.classList.remove('shut')}
   if(k==='stamps'){const lf=d.getElementById('leaf');if(lf){lf.classList.remove('turned')}}};
  tabs.forEach(t=>{t.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();show(t.dataset.tab)});t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(t.dataset.tab)}})});
- const lf=d.getElementById('leaf');if(lf){lf.style.cursor='pointer';lf.addEventListener('click',()=>{lf.classList.toggle('turned');SND('swipe')})}}
+ const lf=d.getElementById('leaf');const sb=lf&&lf.closest('.sbook');if(lf&&sb){sb.style.cursor='grab';sb.style.touchAction='pan-y';let x0=null,moved=false;
+  const turn=on=>{if(lf.classList.contains('turned')===on)return;lf.classList.toggle('turned',on);SND('swipe')};
+  sb.addEventListener('pointerdown',e=>{x0=e.clientX;moved=false;sb.style.cursor='grabbing'});
+  sb.addEventListener('pointermove',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>8)moved=true});
+  const end=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;sb.style.cursor='grab';if(dx<-30)turn(true);else if(dx>30)turn(false);else if(!moved)turn(!lf.classList.contains('turned'))};
+  sb.addEventListener('pointerup',end);sb.addEventListener('pointerleave',e=>{if(x0!==null)end(e)})}}
 // ---- Explore: the windows ride a globe — they swing back and drop away as they leave the middle ----
 function globe(){const xs=d.querySelector('.xs');if(!xs)return;const wins=[...xs.querySelectorAll('.win')];if(!wins.length)return;
  // places sit on the face of a sphere: each one follows an arc, foreshortens toward the edge and dims as it turns away. No flat 3D planes, so nothing reads as a cube.
