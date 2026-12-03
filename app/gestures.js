@@ -127,6 +127,111 @@ async function vform(){const fs=[...d.querySelectorAll('.fv[data-v]')];if(!fs.le
  for(let i=0;i<fs.length;i++){const v=fs[i].dataset.v;for(let j=1;j<=v.length;j++){fs[i].textContent=v.slice(0,j);if(j%2)SND('key');await wait(22)}
   if(tags[i]){tags[i].style.opacity=1;tags[i].style.transform='none';SND('pop')}await wait(180)}
  w.__arrived=true}
-const run=()=>{deadlinks();folders();if(id==='V2VisaForm'){vform();}composer();const AV=['V2Connect','V2Synced','V2Trip','V2WhatsApp','V2WAAsk','V2WAWhere','V2WAChat','V2WAInfer','V2WAPoll','V2WAConflict','V2WAKabir','V2WAResolved','V2WAMissed','V2WADM','V2WADM2','V2WAVisa','V2WAArjun','V2WADev','V2WAArjunWhy','V2WAWallet','V2WAWalletOpen','V2WADevCard','V2WABookedGroup','V2Cards'];if((VIDEO?AV:AV.slice(0,3)).includes(id))arrive();else if(id!=='V2VisaForm')w.__arrived=true;if(id==='V2Explore')explore();if(id==='V2Picks')picks();if(id==='V2BookedSide')passes()};
+
+// ---- In sorting it privately: each person goes from talking to in, one after another ----
+async function privately(){const ps=[...d.querySelectorAll('.pst[data-to]')];if(!ps.length)return;const cards=[...d.querySelectorAll('.pcd')];css();
+ cards.forEach(c=>c.classList.add('gin'));await wait(window!==top?700:300);
+ for(const c of cards){c.classList.add('on');SND('pop');await wait(450)}
+ for(const p of ps){await wait(1100);p.textContent=p.dataset.to;p.classList.remove('t');p.classList.add('ok');SND('card')}
+ w.__arrived=true}
+// ================= Micro-interactions: Home shutter, glowing CTA, the three cards, Explore drag, add-to-vote =================
+const MCSS=`@property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
+.k2.glow{position:relative;isolation:isolate}
+.k2.glow::before{content:"";position:absolute;inset:-2px;border-radius:20px;padding:2px;background:conic-gradient(from var(--ga),#25259A,#8E98F2,#FFB27A,#E8642C,#8E98F2,#25259A);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gspin 2.6s linear infinite;opacity:0;transition:opacity .6s}
+.k2.glow::after{content:"";position:absolute;inset:-3px;border-radius:22px;z-index:-1;background:conic-gradient(from var(--ga),#25259A,#8E98F2,#FFB27A,#E8642C,#8E98F2,#25259A);filter:blur(10px);opacity:0;animation:gspin 2.6s linear infinite;transition:opacity .6s}
+.k2.glow.on::before{opacity:1}.k2.glow.on::after{opacity:.45}
+@keyframes gspin{to{--ga:360deg}}
+.dstack .dcard{transition:transform .5s cubic-bezier(.2,.9,.25,1),opacity .3s,box-shadow .3s!important}
+.dstack.fan .dcard{transform:translate(calc(var(--x)*1.55),0)!important}
+.dstack .dcard.hot{transform:translate(calc(var(--x)*1.55),-18px) scale(1.14)!important;z-index:9!important;box-shadow:0 18px 26px -12px rgba(0,0,0,.45)!important}
+.dstack.go .dcard{opacity:0;transform:translate(calc(var(--x)*1.55),18px) scale(.9)!important}
+.dstack.go .dcard.hot{opacity:1;transform:translate(calc(var(--x)*1.55),-30px) scale(1.5)!important}
+.dtag{position:absolute;right:-8px;bottom:calc(100% + 30px);transform:translateY(6px);opacity:0;white-space:nowrap;background:#1F1F1F;color:#fff;font:500 12px/1 Figtree,sans-serif;padding:7px 10px;border-radius:12px;transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.25,1);pointer-events:none;z-index:10}
+.dtag.on{opacity:1;transform:none}
+#ghost{position:fixed;left:0;top:0;width:30px;height:30px;z-index:9999;pointer-events:none;opacity:0;transition:opacity .35s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+#ghost.on{opacity:1}
+.gring{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid rgba(37,37,154,.55);pointer-events:none;z-index:9998;animation:gring .6s ease-out forwards}
+@keyframes gring{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}
+.xadd{position:relative;overflow:hidden}
+.xadd .lbl2{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font:600 15px/1 Figtree,sans-serif;color:#fff;background:inherit;transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.9,.25,1)}
+.xadd.alt .lbl2{transform:none}
+.xadd .lbl2 .ck{width:20px;height:20px;border-radius:10px;background:#fff;display:inline-flex;align-items:center;justify-content:center;animation:gpop .35s cubic-bezier(.3,1.6,.5,1)}
+.xadd .lbl2 .bar{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#8E98F2,#FFB27A);width:0;transition:width 1s cubic-bezier(.4,0,.2,1)}
+.xsheet{position:absolute;left:16px;right:16px;bottom:96px;z-index:30;background:#fff;border-radius:22px;padding:8px;box-shadow:0 0 0 1px #EFEFF1,0 24px 44px -18px rgba(0,0,0,.4);transform:translateY(20px) scale(.98);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.2,.9,.25,1),opacity .25s}
+.xsheet.on{transform:none;opacity:1;pointer-events:auto}
+.xsheet button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;font:500 15px/1.2 Figtree,sans-serif;color:#1F1F1F;cursor:pointer}
+.xsheet button:hover{background:#F7F7F8}.xsheet button small{display:block;font-size:12px;color:#8E8E93;font-weight:400;margin-top:2px}
+.xsheet .wa{width:36px;height:36px;border-radius:12px;background:#25D366;display:flex;align-items:center;justify-content:center;flex:none}
+.xsheet .kp{width:36px;height:36px;border-radius:12px;background:#F3F3F4;display:flex;align-items:center;justify-content:center;flex:none}`;
+function mcss(){css();if(d.getElementById('mcss'))return;const s=d.createElement('style');s.id='mcss';s.textContent=MCSS;d.head.appendChild(s)}
+let GP=[0,0];
+function ghost(){let g=d.getElementById('ghost');if(!g){g=d.createElement('img');g.id='ghost';g.alt='';g.src='../cursor@2x.png';d.body.appendChild(g)}return g}
+function glide(x,y,ms=650){const g=ghost();const a=g.animate([{transform:`translate(${GP[0]}px,${GP[1]}px)`},{transform:`translate(${x}px,${y}px)`}],{duration:ms,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});GP=[x,y];return a.finished}
+function ring(x,y){const r=d.createElement('div');r.className='gring';r.style.left=(x+3)+'px';r.style.top=(y+3)+'px';d.body.appendChild(r);setTimeout(()=>r.remove(),700)}
+const ctr=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
+const realPointer=()=>w.__touched;
+d.addEventListener('pointerdown',e=>{if(e.isTrusted&&!VIDEO)w.__touched=true},{passive:true,capture:true});
+
+// 1 · Home: the blind slides up, the window settles, the CTA lights up
+async function homeMotion(){mcss();
+ const sh=d.querySelector('.wcard .shade');const cta=d.querySelector('.wcard .k2');if(cta)cta.classList.add('glow');
+ if(sh){const win=sh.parentElement;sh.style.transform='translateY(0)';
+  win.querySelectorAll('img.air').forEach(i=>i.animate([{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:2200,delay:(window!==top?900:600)+200,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'}));
+  await wait(window!==top?900:600);SND('shutter');
+  const a=sh.animate([{transform:'translateY(0)'},{transform:'translateY(-7%)',offset:.14},{transform:'translateY(-3%)',offset:.24},{transform:'translateY(-101%)',offset:.84},{transform:'translateY(-104%)'}],{duration:1600,easing:'cubic-bezier(.55,0,.25,1)',fill:'forwards'});
+  await a.finished;sh.style.transform='translateY(-104%)'}
+ if(cta)cta.classList.add('on');
+ await wait(700);cardsDemo()}
+// 2 · The three cards: they fan out and lift as the pointer passes, each says where it is
+const DEST={'Kyoto':'Kyoto · 6° and snowy temples','Krabi':'Krabi · 31° and long-tail boats','Ha Long Bay':'Ha Long Bay · a night on the water'};
+function stackSetup(){const st=d.querySelector('a.dstack');if(!st||st.__s)return st;st.__s=1;mcss();
+ const tag=d.createElement('span');tag.className='dtag';st.appendChild(tag);
+ const cards=[...st.querySelectorAll('.dcard')];
+ const hot=c=>{st.classList.add('fan');cards.forEach(x=>x.classList.toggle('hot',x===c));const n=c.querySelector('img').alt;tag.textContent=DEST[n]||n;tag.classList.add('on')};
+ cards.forEach(c=>c.addEventListener('pointerenter',e=>{if(e.isTrusted)hot(c)}));
+ st.addEventListener('pointerleave',e=>{if(!e.isTrusted||st.__demo)return;st.classList.remove('fan');cards.forEach(x=>x.classList.remove('hot'));tag.classList.remove('on')});
+ st.__hot=hot;st.__tag=tag;st.__cards=cards;
+ // tap: the picked card grows, the others fall away, then the window opens
+ st.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(st.__going)return;st.__going=1;
+  if(!st.querySelector('.dcard.hot'))hot(cards[cards.length-1]);st.classList.add('go');tag.classList.remove('on');SND('tap');
+  const r=st.getBoundingClientRect();
+  setTimeout(()=>{SND('swipe');let done=false;try{if(top!==window&&top.__go){top.__go('V2Explore.html','zoom',{top:r.top-60,left:r.left-20,right:r.right+20,bottom:r.bottom});done=true}}catch(_){}
+   if(!done)location.href=st.getAttribute('href');setTimeout(()=>{st.classList.remove('go','fan');cards.forEach(x=>x.classList.remove('hot'));st.__going=0},900)},360)},true);
+ return st}
+async function cardsDemo(){const st=stackSetup();if(!st||realPointer())return;st.__demo=1;const g=ghost();
+ const sr=st.getBoundingClientRect();GP=[sr.left-120,sr.top-150];g.style.transform=`translate(${GP[0]}px,${GP[1]}px)`;g.classList.add('on');
+ const order=[st.__cards[0],st.__cards[2],st.__cards[1]];
+ for(const c of order){if(realPointer())break;st.classList.add('fan');await wait(80);const [x,y]=ctr(c);await glide(x-4,y-6,620);st.__hot(c);SND('tap');await wait(950)}
+ const [x,y]=ctr(st);await glide(x-4,y-14,500);st.__tag.textContent='Tap to explore';await wait(600);ring(x-4,y-14);await wait(900);
+ g.classList.remove('on');await wait(500);if(!st.__going){st.classList.remove('fan');st.__cards.forEach(c=>c.classList.remove('hot'));st.__tag.classList.remove('on')}st.__demo=0}
+// 3 · Explore: show the drag once — press, pull to the next place, let the parallax play, settle
+async function exploreMotion(){const xs=d.querySelector('.xs');if(!xs)return;mcss();await wait(window!==top?1100:700);if(realPointer())return;
+ const g=ghost(),r=xs.getBoundingClientRect();const sx=r.left+r.width*.72,sy=r.top+r.height*.42;GP=[sx+40,sy+30];g.style.transform=`translate(${GP[0]}px,${GP[1]}px)`;g.classList.add('on');
+ await glide(sx,sy,500);
+ const step=async(to,dx)=>{ring(GP[0],GP[1]);const from=xs.scrollLeft;xs.style.scrollSnapType='none';const t0=performance.now(),D=950;SND('swipe');
+  const gx=GP[0];const mv=glide(gx+dx,GP[1],D);
+  await new Promise(res=>{const f=t=>{let k=Math.min(1,(t-t0)/D);const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;xs.scrollLeft=from+(to-from)*e;k<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
+  await mv;xs.style.scrollSnapType='';};
+ await step(264,-150);await wait(1300);
+ await glide(sx,sy,450);await step(528,-150);await wait(1300);
+ await glide(sx-150,sy,350);await step(0,150);await wait(500);g.classList.remove('on')}
+// 4 · Add to the vote → share in the group: the CTA says what just happened
+function addFlow(){const b=d.querySelector('a.xadd');if(!b||b.__s)return;b.__s=1;mcss();
+ const names=[...b.querySelectorAll('.lt span span')].map(s=>s.textContent.replace(/^Add | to the vote$/g,''));
+ const l2=d.createElement('span');l2.className='lbl2';b.appendChild(l2);
+ const sheet=d.createElement('div');sheet.className='xsheet';sheet.innerHTML=`<button type="button" data-a="share"><span class="wa"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm4.4 12.4c-.2.5-1.1 1-1.6 1-.4.1-.9.1-1.5-.1-.3-.1-.8-.3-1.4-.5-2.4-1-4-3.5-4.1-3.6-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.3.5-.3.6-.3h.5c.1 0 .4 0 .6.4l.8 1.9c.1.1.1.3 0 .5l-.3.4-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.6-.1 1.1z"/></svg></span><span>Share in the group<small>College gang on WhatsApp · In posts it</small></span></button><button type="button" data-a="keep"><span class="kp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span><span>Keep exploring<small>Add more places first</small></span></button>`;
+ d.querySelector('.ap,body').appendChild(sheet);
+ const cur=()=>{const xs=d.querySelector('.xs');return names[Math.max(0,Math.min(names.length-1,Math.round((xs?xs.scrollLeft:0)/264)))]||'Kyoto'};
+ const say=(h,bar)=>{l2.innerHTML=h;b.classList.add('alt');if(bar){requestAnimationFrame(()=>{const i=l2.querySelector('.bar');if(i)i.style.width='100%'})}};
+ b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(b.__busy)return;b.__busy=1;SND('card');
+  say(`<span class="ck"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#1F1F1F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${cur()} added to the vote`);
+  setTimeout(()=>{sheet.classList.add('on');SND('pop')},450)},true);
+ sheet.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;e.stopPropagation();sheet.classList.remove('on');
+  if(t.dataset.a==='keep'){SND('tap');setTimeout(()=>{b.classList.remove('alt');b.__busy=0},250);return}
+  SND('send');say(`Sharing in College gang…<span class="bar"></span>`,true);
+  setTimeout(()=>{SND('card');say(`<span class="ck"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#1F1F1F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Shared in College gang`)},1150);
+  setTimeout(()=>{let done=false;try{if(top!==window&&top.__go){top.__go('V2Picks.html','push');done=true}}catch(_){}if(!done)location.href=b.getAttribute('href');setTimeout(()=>{b.classList.remove('alt');b.__busy=0},800)},2200)})}
+
+const run=()=>{deadlinks();if(id==='V2Home'){stackSetup();homeMotion();}if(id==='V2Explore'){addFlow();exploreMotion();}folders();if(id==='V2VisaForm'){vform();}if(id==='V2AppPrivate'){privately();}composer();const AV=['V2Connect','V2Synced','V2Trip','V2WhatsApp','V2WAAsk','V2WAWhere','V2WAChat','V2WAInfer','V2WAPoll','V2WAConflict','V2WAKabir','V2WAResolved','V2WAMissed','V2WADM','V2WADM2','V2WAVisa','V2WAArjun','V2WADev','V2WAArjunWhy','V2WAWallet','V2WAWalletOpen','V2WADevCard','V2WABookedGroup','V2Cards','V2AppPoll','V2AppClash','V2AppResolved','V2AppDev'];if((VIDEO?AV:AV.slice(0,3)).includes(id))arrive();else if(id!=='V2VisaForm'&&id!=='V2AppPrivate')w.__arrived=true;if(id==='V2Explore')explore();if(id==='V2Picks')picks();if(id==='V2BookedSide')passes()};
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',run);else run();
 })();

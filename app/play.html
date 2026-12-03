@@ -95,12 +95,17 @@ const S={
  V2WAResolved:["Sorted","Kabir’s coming, Dev joins late, everyone’s in.",[]],
  V2WAVisa:["Visa plan","In posts the visa plan in the group.",[]],
  V2WAArjun:["Arjun’s file","Bank statement read once, the file checked.",[]],
+ V2AppPoll:["Poll closes","Japan wins, in the app’s trip thread.",[]],
+ V2AppClash:["The clash","Kabir’s over budget, Arjun wants Krabi. In takes it private.",[["👆","Watch it get sorted","See In work"]]],
+ V2AppPrivate:["Sorted privately","Each person goes from talking to in.",[]],
+ V2AppResolved:["Everyone’s in","7 of 7, nobody argued in the group.",[]],
+ V2AppDev:["Booked on Dev’s card","₹34,000 cheaper. The wallet pays Dev back.",[]],
  V2ZoyaDone:["File ready","Everything checked.",[["📂","Documents","Back to your documents"]]],
 };
 const J={full:["Whole trip",["V2Home","V2Explore","V2Chat","V2Connect","V2Synced","V2TripHub","V2Picks","V2Visa","V2Docs","V2Flight","V2Split","V2SplitKabir","V2BookedSide","V2ZoyaNo","V2ZoyaScan","V2ZoyaDone"]],
- conflict:["Conflict",["V2WAPoll","V2WAConflict","V2WAKabir","V2WAArjunWhy","V2WADev","V2WAResolved","V2TripHub"]],
- wallet:["Wallet",["V2WAWalletOpen","V2Split","V2WAWallet","V2Cards","V2WADevCard","V2WABookedGroup","V2BookedSide"]],
- visa:["Visa and documents",["V2WAVisa","V2Visa","V2ZoyaNo","V2ZoyaWhy","V2ZoyaScan","V2VisaForm","V2ZoyaDone","V2WAArjun","V2TripHub","V2Docs"]]};
+ conflict:["Conflict",["V2Picks","V2AppPoll","V2AppClash","V2AppPrivate","V2AppResolved","V2TripHub"]],
+ wallet:["Wallet",["V2TripHub","V2Flight","V2Split","V2SplitKabir","V2Cards","V2AppDev","V2BookedSide","V2End"]],
+ visa:["Visa and documents",["V2Visa","V2ZoyaNo","V2ZoyaWhy","V2ZoyaScan","V2VisaForm","V2ZoyaDone","V2TripHub","V2Docs"]]};
 let ORDER=J.full[1];
 const scr=document.getElementById('scr'),dev=document.getElementById('dev');
 let cur=null,hist=[],busy=false;
@@ -152,7 +157,7 @@ function enhance(f){
  d.addEventListener('pointerdown',e=>{const t=e.target.closest('a,button,.chipz,.vtab,.tkt');if(t&&!t.closest('.pstack')){t.classList.add('pressd');const up=()=>{t.classList.remove('pressd');d.removeEventListener('pointerup',up)};d.addEventListener('pointerup',up);setTimeout(up,400)}});
  d.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');if(!h||h==='#'||!/\.html$/.test(h)){e.preventDefault();return}
   e.preventDefault();if(w.__drag){w.__drag=false;return}
-  if(a.matches('a.fold'))return;
+  if(a.matches('a.fold,a.dstack,a.xadd'))return;
   const back=a.getAttribute('aria-label')==='Back'||(hist.length&&hist[hist.length-1]+'.html'===h);
   if(back){hist.pop();go(h,'pop');return}
   if(a.matches('.wcard,.dstack,.dwin')){const r=a.getBoundingClientRect();go(h,'zoom',{left:r.left,top:r.top,right:r.right,bottom:r.bottom});return}
