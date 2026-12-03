@@ -60,12 +60,12 @@ h1{font-family:'Bricolage Grotesque',Figtree,sans-serif;font-weight:500;font-siz
 const S={
  V2Home:["Home","The shade lifts. Tap the plane window to plan, the photo stack for Explore, or Message In.",[["🪟","Tap “Start planning”","The window opens into the trip"],["🗺️","Tap the photo stack","Explore opens from it"],["💬","Tap “Message In…”","Type and watch In think"]]],
  V2Explore:["Explore","Drag the windows sideways. The whole screen follows the place.",[["👆","Drag or scroll sideways","Kyoto, Krabi, Ha Long Bay, Maldives"],["👇","Scroll down","Why December, visa, budget, friends"],["✅","Add to the vote","Picks open next"]]],
- V2Chat:["Talk to In","Tap the message box or a suggestion. It types for you, then tap send.",[["⌨️","Tap “Message In…”","The keyboard comes up and it types"],["➤","Tap send","One diamond morphs while In thinks"],["🗳️","See the picks","Swipe the cards"]]],
+ V2Chat:["Talk to In","Tap the message box or a suggestion. It types for you, tap send, then pick how to invite the gang.",[["⌨️","Tap “Message In…”","The keyboard comes up and it types"],["➤","Tap send","One diamond morphs while In thinks"],["🗳️","See the picks","Swipe the cards"]]],
  V2Trip:["Plan a trip","Start with who’s coming.",[["1️⃣","Invite the group","Connects WhatsApp"]]],
- V2Connect:["Connect","WhatsApp and Calendar in one step.",[["🔗","Connect and send","The trip thread opens"]]],
- V2Synced:["Trip thread","The WhatsApp chat, synced. Tap anywhere to go on.",[["👆","Tap the thread","Picks are next"]]],
+ V2Connect:["Invite the gang","Your message lands, In types, then offers to connect WhatsApp.",[["⌨️","Tap “Say something…”","It types, tap send"],["🔗","Connect and send","The invite goes out"]]],
+ V2Synced:["Replies come in","WhatsApp replies arrive one by one, then In sums up.",[["⌨️","Tap the message box","Ask In anything"],["👆","Tap the thread","Picks are next"]]],
  V2Picks:["Picks","Drag the top card away to see the next place.",[["👈","Drag the top card","Left or right, it flies off"],["🗳️","Send a vote","Visas are next"]]],
- V2Visa:["Visa tracker","Everyone’s status, and a nudge in private.",[["📂","Open my documents","Five baskets"]]],
+ V2Visa:["Visa tracker","Everyone’s status, and a nudge in private.",[["📂","Open my documents","Five documents"]]],
  V2Docs:["My documents","Passport, flights, stays, insurance, arrival QR.",[["🛂","Tap Passport","It opens like a book"],["✈️","Tap Flights","Pay with the wallet"]]],
  V2Passport:["Passport","Open like a book.",[["←","Back","To the documents"]]],
  V2Flight:["Flights","Pick the trip wallet to pay.",[["💳","Continue","Split the cost"]]],
@@ -75,9 +75,9 @@ const S={
  V2ZoyaNo:["Zoya says no","She doesn’t want to apply. In asks why.",[["💬","Let’s start","In walks her through it"]]],
  V2ZoyaWhy:["Her worries","In answers each one.",[["🛂","Next","Scan the passport"]]],
  V2ZoyaScan:["Scan the passport","Open it like a book. The page turns to the visas.",[["✅","Looks right","Her file is ready"]]],
- V2ZoyaDone:["File ready","Everything checked.",[["📂","Documents","Back to the baskets"]]],
+ V2ZoyaDone:["File ready","Everything checked.",[["📂","Documents","Back to your documents"]]],
 };
-const ORDER=["V2Home","V2Explore","V2Chat","V2Picks","V2Visa","V2Docs","V2Flight","V2SplitKabir","V2BookedSide","V2ZoyaNo"];
+const ORDER=["V2Home","V2Explore","V2Chat","V2Connect","V2Synced","V2Picks","V2Visa","V2Docs","V2Flight","V2Split","V2SplitKabir","V2BookedSide","V2ZoyaNo","V2ZoyaScan","V2ZoyaDone"];
 const scr=document.getElementById('scr'),dev=document.getElementById('dev');
 let cur=null,hist=[],busy=false;
 const EASE='cubic-bezier(.32,.72,0,1)';

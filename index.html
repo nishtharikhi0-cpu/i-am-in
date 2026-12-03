@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&display=swap" rel="stylesheet">
 <style>
+.pvid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:80px;align-items:center}.pvbox video{width:100%;display:block;border-radius:28px;background:#F4F3EF;aspect-ratio:9/16}.pvlist{margin:22px 0 30px;padding:0;list-style:none;display:grid;gap:10px;color:rgba(255,255,255,.75);font-size:16px}.pvlist li:before{content:"◆";color:#8E98F2;font-size:10px;margin-right:10px;vertical-align:2px}
+@media (max-width:980px){.pvid{grid-template-columns:1fr;gap:36px}.pvbox{max-width:380px}}
 .pframe{margin-top:44px;height:900px;border-radius:22px;overflow:hidden;background:#F4F4F2}.pframe iframe{width:100%;height:100%;border:0;display:block}
 @media (max-width:980px){.pframe{display:none}}
 .cta.ghost{background:#fff;color:#1F1F1F;box-shadow:inset 0 0 0 1px #DCDCDE;margin-left:8px}
@@ -349,10 +351,11 @@ els.forEach(e=>io.observe(e))});
 </div></section>
 
 <section class="dark" id="prototype"><div class="wrap">
-<p class="eb">Working prototype</p><h2 class="xl">Try the In app</h2>
-<p class="lead">The real screens, running in the browser. Tap inside the phone to move through a flow, or jump to any moment from the list. The live simulation and the Chrome extension are in there too.</p>
-<a class="cta light" href="app/play.html">Open the prototype full screen →</a> <a class="cta light" href="app/" style="margin-left:8px">See every screen →</a>
-<div class="pframe rv"><iframe src="app/play.html" title="In working prototype" loading="lazy"></iframe></div>
+<div class="pvid"><div class="pvtxt"><p class="eb">Working prototype</p><h2 class="xl">The In app, in motion</h2>
+<p class="lead">One take, recorded from the working prototype: Explore, typing to In, the WhatsApp invite, replies coming in, swiping the picks, documents, the trip wallet and printing each boarding pass.</p>
+<ul class="pvlist"><li>One diamond for In thinking and typing</li><li>Messages land one by one</li><li>Swipe the windows and the picks</li><li>Tap a seat and the pass prints</li></ul>
+<a class="cta light" href="app/play.html">Try it yourself →</a> <a class="cta light" href="app/" style="margin-left:8px">See every screen →</a></div>
+<div class="pvbox rv"><video src="media/in-prototype.mp4" poster="media/in-prototype.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Screen recording of the In app prototype"></video></div></div>
 </div></section>
 <section class="dark"><div class="wrap">
 <p class="eb">What holds it together</p><h2 class="xl">Four rules In never breaks</h2>
