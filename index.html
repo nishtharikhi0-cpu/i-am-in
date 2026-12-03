@@ -40,7 +40,7 @@ h2.xl{font-size:clamp(34px,4.4vw,58px);max-width:900px}
 .lead{font-size:18px;line-height:1.55;color:#5F5F66;margin-top:18px;max-width:560px}
 h4{font-size:17px;font-weight:600}
 .hero{padding:72px 0 40px;background:radial-gradient(70% 60% at 80% 40%,#F4F4F2,#FFFFFF 70%)}
-.heroin{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.heroin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:120px;align-items:center}
 .cta{display:inline-flex;margin-top:28px;height:48px;align-items:center;padding:0 22px;border-radius:24px;background:#1F1F1F;color:#fff;text-decoration:none;font-weight:500}
 .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}.ctas .cta{margin-top:0}
 .hfacts{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #ECECEE;max-width:560px}
@@ -108,26 +108,26 @@ h4{font-size:17px;font-weight:600}
 .av{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none}
 .vs{font-style:normal;height:20px;border-radius:10px;padding:0 8px;font-size:11px;font-weight:500;display:inline-flex;align-items:center;white-space:nowrap}
 .vs.ok{background:#E9F6EC;color:#2E7D46}.vs.need{background:#FDEEE6;color:#B4521C}.vs.no{background:#F3F3F4;color:#8E8E93}
-.u1{left:-60px;top:120px;width:200px;padding:12px 14px}
+.u1{left:-8px;top:330px;width:200px;padding:12px 14px}
 .ur{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #F0F0F2}.ur span{flex:1;font-weight:500}
-.u2{left:-40px;top:400px;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:16px;font-size:12px;color:#6E6E73}
+.u2{left:20px;top:250px;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:16px;font-size:12px;color:#6E6E73}
 .lock{width:10px;height:8px;border:1.6px solid #8E8E93;border-radius:2.5px;position:relative;margin-top:4px}.lock::before{content:"";position:absolute;left:0;top:-7px;width:5px;height:6px;border:1.6px solid #8E8E93;border-bottom:0;border-radius:4px 4px 0 0}
 .ring{padding:1.5px;border-radius:22px;background:conic-gradient(from var(--a),#F28A3F,#B4B3F6,#8E98F2,#E8642C,#F28A3F);animation:ring 7s linear infinite}
 @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
 @keyframes ring{to{--a:360deg}}
 .ringin{background:#fff;border-radius:20.5px;padding:12px 14px}
-.u3{left:-50px;bottom:56px;width:230px}
+.u3{left:0;bottom:40px;width:230px}
 .vr{display:flex;align-items:center;gap:8px;margin-top:8px}.vr span:nth-child(2){flex:1;font-weight:500}
 .rd{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #C7C7CC;flex:none}.rd.on{box-shadow:inset 0 0 0 5px #1F1F1F}
 .stk{display:flex}.stk .av{width:18px;height:18px;margin-left:-5px;box-shadow:0 0 0 1.5px #fff}
 .br{height:4px;border-radius:2px;background:#EFEFF1;margin:6px 0 0 24px;overflow:hidden}.br span{display:block;height:100%;background:#1F1F1F;border-radius:2px}
-.u4{right:-70px;top:70px;width:236px;display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:16px 16px 16px 6px;font-size:13.5px;line-height:1.35}
+.u4{right:0;top:70px;width:236px;display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:16px 16px 16px 6px;font-size:13.5px;line-height:1.35}
 .u4 b{display:block;font-size:11.5px;font-weight:500;color:#8E8E93;margin-bottom:2px}.orb{width:28px;height:28px;flex:none}
-.u5{right:-60px;top:350px;display:flex;align-items:baseline;gap:8px;padding:12px 14px}.u5 .mu{font-size:12px;color:#8E8E93}.u5 s{color:#A1A1A6;font-size:12px}.u5 b{font-family:'Bricolage Grotesque',Figtree,sans-serif;font-weight:500;font-size:22px;letter-spacing:-.4px}
-.u6{right:-64px;bottom:120px;width:200px;padding:12px 14px;background:#1F1F1F;color:#fff}
+.u5{right:0;top:350px;display:flex;align-items:baseline;gap:8px;padding:12px 14px}.u5 .mu{font-size:12px;color:#8E8E93}.u5 s{color:#A1A1A6;font-size:12px}.u5 b{font-family:'Bricolage Grotesque',Figtree,sans-serif;font-weight:500;font-size:22px;letter-spacing:-.4px}
+.u6{right:0;bottom:120px;width:200px;padding:12px 14px;background:#1F1F1F;color:#fff}
 .tk{display:flex;align-items:center;justify-content:space-between;font-family:'Bricolage Grotesque',Figtree,sans-serif}.tk b{font-weight:500;font-size:24px;letter-spacing:-.5px}.pl{opacity:.6}
 .tm{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:#B8B8BC;border-top:1px dashed rgba(255,255,255,.2);padding-top:8px}
-.u7{left:-30px;top:76px;background:transparent;box-shadow:none}.u7 .vs{height:26px;padding:0 12px;font-size:12px;box-shadow:0 10px 20px -12px rgba(0,0,0,.3)}
+.u7{left:20px;top:76px;background:transparent;box-shadow:none}.u7 .vs{height:26px;padding:0 12px;font-size:12px;box-shadow:0 10px 20px -12px rgba(0,0,0,.3)}
 .fl{will-change:transform;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .js .ui{opacity:0;translate:0 14px;transition:opacity .6s ease,translate .7s cubic-bezier(.32,.72,0,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .js.ready .ui{opacity:1;translate:0 0}
@@ -195,7 +195,7 @@ els.forEach(e=>io.observe(e))});
 <div class="htxt rv"><p class="eb">Product design · group travel · Dec 2026</p>
 <h1>Group trips, planned where the group already talks</h1>
 <p class="lead">In is an AI trip planner that lives in your WhatsApp group. It invites, reads the room, settles money talks in private, sorts visas and books flights. The app holds everything a chat can’t.</p>
-<div class="ctas"><a class="cta" href="#journey">See the journey ↓</a><a class="cta ghost" href="app/">Try the prototype</a></div>
+<div class="ctas"><a class="cta" href="#journey">See the journey ↓</a><a class="cta ghost" href="app/play.html">Try the prototype</a></div>
 <ul class="hfacts"><li><b>Lives in WhatsApp</b><span>No new group to join</span></li><li><b>Talks one to one</b><span>Money and doubts stay private</span></li><li><b>Six moments</b><span>Invite to boarding pass</span></li></ul></div>
 <div class="stage" id="stage">
 <div class="iphone fl" data-d="6"><span class="btn b1"></span><span class="btn b2"></span><span class="btn b3"></span><span class="btn b4"></span>
@@ -265,9 +265,9 @@ els.forEach(e=>io.observe(e))});
 <div class="txt rv wide4"><p class="eb"><span>02</span>Where to</p><h2>In reads the chat, then the group votes</h2><p class="lead">Sana wants Japan, Meera New York, Kabir anything cheap. In sums up who backs what, adds cheaper picks for Kabir, and runs a WhatsApp poll.</p></div>
 <div class="row4"><figure class="ph rv"><img src="shots/V2WAChat.webp" alt="The gang suggests places" loading="lazy" width="390" height="844"><figcaption>Everyone throws out places</figcaption></figure><figure class="ph rv"><img src="shots/V2WAInfer.webp" alt="In shows where the chat is leaning" loading="lazy" width="390" height="844"><figcaption>“What’s everyone saying?”</figcaption></figure><figure class="ph rv"><img src="shots/V2Picks.webp" alt="Swipeable place cards" loading="lazy" width="390" height="844"><figcaption>Swipe to compare</figcaption></figure><figure class="ph rv"><img src="shots/V2WAPoll.webp" alt="WhatsApp poll, Japan wins" loading="lazy" width="390" height="844"><figcaption>Japan wins the vote</figcaption></figure></div></div></section>
 
-<section class="chap" id="conflict"><div class="wrap two">
-<div class="txt rv"><p class="eb"><span>03</span>Conflict</p><h2>Money talks happen one to one</h2><p class="lead">Kabir says Japan is over budget. In calms the group, then gives him three costed ways in, privately.</p><div class="pts"><div class="pt"><h4>Nobody called out</h4><p>The group only hears the outcome</p></div><div class="pt"><h4>Real options</h4><p>Hostels, joining later, or paying in parts</p></div><div class="pt"><h4>Resolved</h4><p>His share drops from ₹85k to ₹64k</p></div></div></div>
-<div class="rail"><figure class="ph rv"><img src="shots/V2WAConflict.webp" alt="Kabir says Japan is over budget" loading="lazy" width="390" height="844"><figcaption>The clash</figcaption></figure><figure class="ph rv"><img src="shots/V2WAKabir.webp" alt="In offers Kabir three options" loading="lazy" width="390" height="844"><figcaption>Kabir’s private chat</figcaption></figure><figure class="ph rv"><img src="shots/V2WAResolved.webp" alt="The group hears Kabir is coming" loading="lazy" width="390" height="844"><figcaption>Back on</figcaption></figure></div></div></section>
+<section class="chap" id="conflict"><div class="wrap">
+<div class="txt rv wide4"><p class="eb"><span>03</span>Conflict</p><h2>Money talks happen one to one</h2><p class="lead">Kabir says Japan is over budget. In calms the group, then gives him three costed ways in, privately.</p></div>
+<div class="row4"><figure class="ph rv"><img src="shots/V2WAConflict.webp" alt="Kabir says Japan is over budget" loading="lazy" width="390" height="844"><figcaption>The clash</figcaption></figure><figure class="ph rv"><img src="shots/V2WAKabir.webp" alt="In and Kabir work out the money" loading="lazy" width="390" height="844"><figcaption>Kabir, privately</figcaption></figure><figure class="ph rv"><img src="shots/V2WAArjunWhy.webp" alt="In compares Japan and Krabi for Arjun" loading="lazy" width="390" height="844"><figcaption>Arjun, privately</figcaption></figure><figure class="ph rv"><img src="shots/V2WADev.webp" alt="In finds Dev a way to join late" loading="lazy" width="390" height="844"><figcaption>Dev, privately</figcaption></figure></div></div></section>
 
 <section class="chap" id="catchup"><div class="wrap two">
 <div class="txt rv"><p class="eb"><span>04</span>Catch-up</p><h2>Missed it all? One card catches you up</h2><p class="lead">Zoya was offline for the whole discussion. In sends her a summary privately and asks the two things she needs to answer.</p></div>
@@ -351,8 +351,8 @@ els.forEach(e=>io.observe(e))});
 <section class="dark" id="prototype"><div class="wrap">
 <p class="eb">Working prototype</p><h2 class="xl">Try the In app</h2>
 <p class="lead">The real screens, running in the browser. Tap inside the phone to move through a flow, or jump to any moment from the list. The live simulation and the Chrome extension are in there too.</p>
-<a class="cta light" href="app/">Open the prototype full screen →</a>
-<div class="pframe rv"><iframe src="app/#V2Home" title="In working prototype" loading="lazy"></iframe></div>
+<a class="cta light" href="app/play.html">Open the prototype full screen →</a> <a class="cta light" href="app/" style="margin-left:8px">See every screen →</a>
+<div class="pframe rv"><iframe src="app/play.html" title="In working prototype" loading="lazy"></iframe></div>
 </div></section>
 <section class="dark"><div class="wrap">
 <p class="eb">What holds it together</p><h2 class="xl">Four rules In never breaks</h2>
