@@ -216,6 +216,13 @@ body{margin:0}
 .tk{box-shadow:0 2px 6px rgba(0,0,0,.06),0 22px 40px -22px rgba(0,0,0,.45)!important}
 .code{box-shadow:0 1px 4px rgba(0,0,0,.1)!important}
 .cells{background:#F5F5F6!important}
+
+.crd,.zc,.wcard,.pcard,.bkt,.dcd{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+a.crd:active,a.wcard:active,.bkt:active,.press:active{transform:scale(.97)}
+.vst{animation:vpop .45s cubic-bezier(.3,1.5,.5,1) .5s backwards}
+@keyframes vpop{from{transform:scale(.8)}}
+.pill2,.btnk{transition:transform .15s}
+@media (prefers-reduced-motion:reduce){.vst{animation:none}}
 </style>
 </helmet>
 <div class="ap">
