@@ -245,11 +245,16 @@ function passportTabs(){const tabs=[...d.querySelectorAll('.ptab[data-tab]')];if
  const lf=d.getElementById('leaf');if(lf){lf.style.cursor='pointer';lf.addEventListener('click',()=>{lf.classList.toggle('turned');SND('swipe')})}}
 // ---- Explore: the windows ride a globe — they swing back and drop away as they leave the middle ----
 function globe(){const xs=d.querySelector('.xs');if(!xs)return;const wins=[...xs.querySelectorAll('.win')];if(!wins.length)return;
- const st=d.createElement('style');st.textContent='.xs{perspective:700px;perspective-origin:50% 35%}.xs .win{animation:none!important;transform-style:preserve-3d;will-change:transform}.xs .win .halo{transition:none}';d.head.appendChild(st);
- let raf=0;const upd=()=>{raf=0;const xr=xs.getBoundingClientRect(),cx=xr.left+xr.width/2;
-  wins.forEach(w=>{const r=w.getBoundingClientRect();const p=Math.max(-2,Math.min(2,(r.left+r.width/2-cx)/264));const a=Math.abs(p);
-   w.style.transform=`translateY(${(a*a*46).toFixed(1)}px) translateZ(${(-a*150).toFixed(1)}px) rotateY(${(p*52).toFixed(2)}deg) scale(${(1-a*.05).toFixed(3)})`;
-   w.style.opacity=(1-Math.max(0,a-.9)*.5).toFixed(3);const h=w.querySelector('.halo');if(h)h.style.opacity=(1-Math.min(1,a)*.85).toFixed(3)})};
+ // places sit on the face of a sphere: each one follows an arc, foreshortens toward the edge and dims as it turns away. No flat 3D planes, so nothing reads as a cube.
+ const st=d.createElement('style');st.textContent='.xs .win{animation:none!important;will-change:transform,filter,opacity;transform-origin:50% 50%}.xs .win .halo{transition:none}';d.head.appendChild(st);
+ const STEP=264,RAD=250,AL=STEP/RAD;let raf=0;
+ const upd=()=>{raf=0;const xr=xs.getBoundingClientRect(),cx=xr.left+xr.width/2;
+  wins.forEach(w=>{const off=(w.offsetLeft+w.offsetWidth/2)-(xs.scrollLeft+xs.clientWidth/2);const p=off/STEP;const th=Math.max(-1.55,Math.min(1.55,p*AL));
+   const c=Math.cos(th),x=RAD*Math.sin(th);const tx=x-off;const sx=Math.max(.06,c),sy=.86+.14*c;const lift=(1-c)*26;
+   w.style.transform=`translate(${tx.toFixed(1)}px,${lift.toFixed(1)}px) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+   w.style.filter=`brightness(${(.72+.28*c).toFixed(3)}) saturate(${(.8+.2*c).toFixed(3)})`;
+   w.style.opacity=Math.max(0,Math.min(1,c*1.6)).toFixed(3);w.style.zIndex=Math.round(c*10);
+   const h=w.querySelector('.halo');if(h)h.style.opacity=Math.max(0,c*c*c).toFixed(3)})};
  xs.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});upd()}
 
 const run=()=>{deadlinks();if(id==='V2Home'){stackSetup();homeMotion();}if(id==='V2Explore'){globe();addFlow();exploreMotion();}if(id==='V2Passport'){passportTabs();}folders();if(id==='V2VisaForm'){vform();}if(id==='V2AppPrivate'){privately();}composer();const AV=['V2Connect','V2Synced','V2Trip','V2WhatsApp','V2WAAsk','V2WAWhere','V2WAChat','V2WAInfer','V2WAPoll','V2WAConflict','V2WAKabir','V2WAResolved','V2WAMissed','V2WADM','V2WADM2','V2WAVisa','V2WAArjun','V2WADev','V2WAArjunWhy','V2WAWallet','V2WAWalletOpen','V2WADevCard','V2WABookedGroup','V2Cards','V2AppPoll','V2AppClash','V2AppResolved','V2AppDev'];if((VIDEO?AV:AV.slice(0,3)).includes(id))arrive();else if(id!=='V2VisaForm'&&id!=='V2AppPrivate')w.__arrived=true;if(id==='V2Explore')explore();if(id==='V2Picks')picks();if(id==='V2BookedSide')passes()};
