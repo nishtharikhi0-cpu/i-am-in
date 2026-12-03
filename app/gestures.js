@@ -232,6 +232,26 @@ function addFlow(){const b=d.querySelector('a.xadd');if(!b||b.__s)return;b.__s=1
   setTimeout(()=>{SND('card');say(`<span class="ck"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#1F1F1F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Shared in College gang`)},1150);
   setTimeout(()=>{let done=false;try{if(top!==window&&top.__go){top.__go('V2Picks.html','push');done=true}}catch(_){}if(!done)location.href=b.getAttribute('href');setTimeout(()=>{b.classList.remove('alt');b.__busy=0},800)},2200)})}
 
-const run=()=>{deadlinks();if(id==='V2Home'){stackSetup();homeMotion();}if(id==='V2Explore'){addFlow();exploreMotion();}folders();if(id==='V2VisaForm'){vform();}if(id==='V2AppPrivate'){privately();}composer();const AV=['V2Connect','V2Synced','V2Trip','V2WhatsApp','V2WAAsk','V2WAWhere','V2WAChat','V2WAInfer','V2WAPoll','V2WAConflict','V2WAKabir','V2WAResolved','V2WAMissed','V2WADM','V2WADM2','V2WAVisa','V2WAArjun','V2WADev','V2WAArjunWhy','V2WAWallet','V2WAWalletOpen','V2WADevCard','V2WABookedGroup','V2Cards','V2AppPoll','V2AppClash','V2AppResolved','V2AppDev'];if((VIDEO?AV:AV.slice(0,3)).includes(id))arrive();else if(id!=='V2VisaForm'&&id!=='V2AppPrivate')w.__arrived=true;if(id==='V2Explore')explore();if(id==='V2Picks')picks();if(id==='V2BookedSide')passes()};
+// ---- Passport: tabs move the book. The book closes and slides out left, the eVISA or the stamps book slides in from the right ----
+function passportTabs(){const tabs=[...d.querySelectorAll('.ptab[data-tab]')];if(!tabs.length)return;const book=d.querySelector('#pnl-photo .book');let cur='photo';const order=['photo','evisa','stamps'];
+ const P=k=>d.getElementById('pnl-'+k);
+ const show=async k=>{if(k===cur)return;const from=cur;cur=k;tabs.forEach(t=>{const on=t.dataset.tab===k;t.classList.toggle('k2',on);t.classList.toggle('l2',!on)});SND('tap');
+  const fwd=order.indexOf(k)>order.indexOf(from);
+  if(from==='photo'){book.classList.add('shut');SND('swipe');await wait(430)}
+  P(from).classList.add(fwd?'out-l':'out-r');P(k).classList.remove('out-l','out-r');
+  if(k==='photo'){await wait(480);book.classList.remove('shut')}
+  if(k==='stamps'){const lf=d.getElementById('leaf');if(lf){lf.classList.remove('turned')}}};
+ tabs.forEach(t=>{t.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();show(t.dataset.tab)});t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(t.dataset.tab)}})});
+ const lf=d.getElementById('leaf');if(lf){lf.style.cursor='pointer';lf.addEventListener('click',()=>{lf.classList.toggle('turned');SND('swipe')})}}
+// ---- Explore: the windows ride a globe — they swing back and drop away as they leave the middle ----
+function globe(){const xs=d.querySelector('.xs');if(!xs)return;const wins=[...xs.querySelectorAll('.win')];if(!wins.length)return;
+ const st=d.createElement('style');st.textContent='.xs{perspective:700px;perspective-origin:50% 35%}.xs .win{animation:none!important;transform-style:preserve-3d;will-change:transform}.xs .win .halo{transition:none}';d.head.appendChild(st);
+ let raf=0;const upd=()=>{raf=0;const xr=xs.getBoundingClientRect(),cx=xr.left+xr.width/2;
+  wins.forEach(w=>{const r=w.getBoundingClientRect();const p=Math.max(-2,Math.min(2,(r.left+r.width/2-cx)/264));const a=Math.abs(p);
+   w.style.transform=`translateY(${(a*a*46).toFixed(1)}px) translateZ(${(-a*150).toFixed(1)}px) rotateY(${(p*52).toFixed(2)}deg) scale(${(1-a*.05).toFixed(3)})`;
+   w.style.opacity=(1-Math.max(0,a-.9)*.5).toFixed(3);const h=w.querySelector('.halo');if(h)h.style.opacity=(1-Math.min(1,a)*.85).toFixed(3)})};
+ xs.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});upd()}
+
+const run=()=>{deadlinks();if(id==='V2Home'){stackSetup();homeMotion();}if(id==='V2Explore'){globe();addFlow();exploreMotion();}if(id==='V2Passport'){passportTabs();}folders();if(id==='V2VisaForm'){vform();}if(id==='V2AppPrivate'){privately();}composer();const AV=['V2Connect','V2Synced','V2Trip','V2WhatsApp','V2WAAsk','V2WAWhere','V2WAChat','V2WAInfer','V2WAPoll','V2WAConflict','V2WAKabir','V2WAResolved','V2WAMissed','V2WADM','V2WADM2','V2WAVisa','V2WAArjun','V2WADev','V2WAArjunWhy','V2WAWallet','V2WAWalletOpen','V2WADevCard','V2WABookedGroup','V2Cards','V2AppPoll','V2AppClash','V2AppResolved','V2AppDev'];if((VIDEO?AV:AV.slice(0,3)).includes(id))arrive();else if(id!=='V2VisaForm'&&id!=='V2AppPrivate')w.__arrived=true;if(id==='V2Explore')explore();if(id==='V2Picks')picks();if(id==='V2BookedSide')passes()};
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',run);else run();
 })();
