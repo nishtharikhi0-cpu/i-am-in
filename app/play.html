@@ -75,6 +75,9 @@ const S={
  V2ZoyaNo:["Zoya says no","She doesn’t want to apply. In asks why.",[["💬","Let’s start","In walks her through it"]]],
  V2ZoyaWhy:["Her worries","In answers each one.",[["🛂","Next","Scan the passport"]]],
  V2ZoyaScan:["Scan the passport","Open it like a book. The page turns to the visas.",[["✅","Looks right","Her file is ready"]]],
+ V2WhatsApp:["The WhatsApp group","In joins the College gang and sends the invite.",[]],
+ V2WAWallet:["Wallet, privately","In asks Kabir for his share. Nothing is stored.",[["💸","Pay ₹10,600","His seat is booked"]]],
+ V2End:["Trip sorted","Everyone’s in. We don’t store any statements or your documents.",[]],
  V2ZoyaDone:["File ready","Everything checked.",[["📂","Documents","Back to your documents"]]],
 };
 const ORDER=["V2Home","V2Explore","V2Chat","V2Connect","V2Synced","V2Picks","V2Visa","V2Docs","V2Flight","V2Split","V2SplitKabir","V2BookedSide","V2ZoyaNo","V2ZoyaScan","V2ZoyaDone"];
@@ -173,6 +176,7 @@ function passes(d,w){const tabs=[...d.querySelectorAll('.vtab')],tk=d.querySelec
    L.classList.remove('on');tk.classList.remove('flipin');void tk.offsetWidth;tk.classList.add('flipin');setTimeout(()=>L.remove(),220)},1000)}));
 }
 const h=location.hash.slice(1);go((h&&S[h]?h:'V2Home')+'.html','push',null,true);
+window.__go=go;
 })();
 </script>
 </body>

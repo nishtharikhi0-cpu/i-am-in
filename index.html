@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&display=swap" rel="stylesheet">
 <style>
-.pvid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:80px;align-items:center}.pvbox video{width:100%;display:block;border-radius:28px;background:#F4F3EF;aspect-ratio:9/16}.pvlist{margin:22px 0 30px;padding:0;list-style:none;display:grid;gap:10px;color:rgba(255,255,255,.75);font-size:16px}.pvlist li:before{content:"◆";color:#8E98F2;font-size:10px;margin-right:10px;vertical-align:2px}
+.pvid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:80px;align-items:center}.pvbox{display:flex;flex-direction:column;align-items:center;gap:18px}.pvph{--s:.9;animation:none!important}.pvph .scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#fff}.snd{font:500 14px/1 Figtree,sans-serif;color:#F5F5F5;background:rgba(255,255,255,.1);border:0;border-radius:20px;padding:11px 18px}.snd[aria-pressed=true]{background:#F5F5F5;color:#161616}.pvlist{margin:22px 0 30px;padding:0;list-style:none;display:grid;gap:9px;counter-reset:pv;color:rgba(255,255,255,.75);font-size:16px}.pvlist li{counter-increment:pv}.pvlist li:before{content:counter(pv);display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:11px;background:rgba(142,152,242,.18);color:#B4B3F6;font-size:12px;margin-right:10px}
 @media (max-width:980px){.pvid{grid-template-columns:1fr;gap:36px}.pvbox{max-width:380px}}
 .pframe{margin-top:44px;height:900px;border-radius:22px;overflow:hidden;background:#F4F4F2}.pframe iframe{width:100%;height:100%;border:0;display:block}
 @media (max-width:980px){.pframe{display:none}}
@@ -54,6 +54,12 @@ h4{font-size:17px;font-weight:600}
 .iphone{--s:.78;position:relative;width:calc(390px*var(--s) + 24px);height:calc(844px*var(--s) + 24px);border-radius:calc(46px*var(--s) + 12px);padding:12px;box-sizing:border-box;background:linear-gradient(145deg,#E9E8E4,#BDBBB6 18%,#F6F5F2 48%,#A9A7A2 82%,#DAD8D3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 0 0 3px #8F8D88,0 2px 4px rgba(0,0,0,.1),0 50px 80px -40px rgba(0,0,0,.45),0 30px 40px -30px rgba(0,0,0,.25);animation:floaty 8s ease-in-out infinite}
 .iphone::before{content:"";position:absolute;inset:6px;border-radius:calc(46px*var(--s) + 6px);background:#0B0B0C}
 @keyframes floaty{50%{transform:translateY(-8px)}}
+/* static hero: no drift, no pointer parallax */
+.stage .iphone,.stage .ui,.stage .glow{animation:none!important}
+/* 3D paper-plane cursor */
+html,body{cursor:url(cursor.png) 3 3,auto;cursor:-webkit-image-set(url(cursor.png) 1x,url(cursor@2x.png) 2x) 3 3,auto;cursor:image-set(url(cursor.png) 1x,url(cursor@2x.png) 2x) 3 3,auto}
+a,button,summary,label,[role=button],video{cursor:url(cursor-hot.png) 3 3,pointer;cursor:-webkit-image-set(url(cursor-hot.png) 1x,url(cursor-hot@2x.png) 2x) 3 3,pointer;cursor:image-set(url(cursor-hot.png) 1x,url(cursor-hot@2x.png) 2x) 3 3,pointer}
+
 .scr{position:relative;width:calc(390px*var(--s));height:calc(844px*var(--s));border-radius:calc(46px*var(--s));overflow:hidden;background:#fff;isolation:isolate}
 .scr .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .scr iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;transform:scale(var(--s));background:#fff;transition:transform .62s cubic-bezier(.32,.72,0,1),filter .62s cubic-bezier(.32,.72,0,1)}
@@ -351,11 +357,21 @@ els.forEach(e=>io.observe(e))});
 </div></section>
 
 <section class="dark" id="prototype"><div class="wrap">
-<div class="pvid"><div class="pvtxt"><p class="eb">Working prototype</p><h2 class="xl">The In app, in motion</h2>
-<p class="lead">One take, recorded from the working prototype: Explore, typing to In, the WhatsApp invite, replies coming in, swiping the picks, documents, the trip wallet and printing each boarding pass.</p>
-<ul class="pvlist"><li>One diamond for In thinking and typing</li><li>Messages land one by one</li><li>Swipe the windows and the picks</li><li>Tap a seat and the pass prints</li></ul>
+<div class="pvid"><div class="pvtxt"><p class="eb">Working prototype</p><h2 class="xl">The whole trip, start to finish</h2>
+<p class="lead">One take, recorded from the working prototype, sound on. Riya asks In for a trip, and In takes it from there across the app and WhatsApp.</p>
+<ol class="pvlist">
+<li>Connect WhatsApp, In joins the College gang</li>
+<li>Replies show up in the app, In tracks who’s in</li>
+<li>The undecided get a private nudge</li>
+<li>The group argues places, In compares three, a poll settles it</li>
+<li>Kabir and Arjun disagree, In sorts it in private</li>
+<li>Visas and documents, one person at a time</li>
+<li>A shared wallet, each share asked for privately</li>
+<li>We don’t store any statements or your documents</li>
+</ol>
 <a class="cta light" href="app/play.html">Try it yourself →</a> <a class="cta light" href="app/" style="margin-left:8px">See every screen →</a></div>
-<div class="pvbox rv"><video src="media/in-prototype.mp4" poster="media/in-prototype.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Screen recording of the In app prototype"></video></div></div>
+<div class="pvbox rv"><div class="iphone pvph"><div class="scr"><video id="pvv" src="media/in-story-screen.mp4" poster="media/in-story.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the whole In journey"></video></div></div>
+<button class="snd" type="button" aria-pressed="false" onclick="const v=document.getElementById('pvv');v.muted=!v.muted;if(!v.muted)v.play();this.setAttribute('aria-pressed',String(!v.muted));this.textContent=v.muted?'Sound on':'Sound off'">Sound on</button></div></div>
 </div></section>
 <section class="dark"><div class="wrap">
 <p class="eb">What holds it together</p><h2 class="xl">Four rules In never breaks</h2>

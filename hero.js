@@ -21,10 +21,5 @@ function startPhone(){const scr=document.getElementById('scr');if(!scr||scr.data
   const f=document.createElement('iframe');f.src='app/V2Home.html';f.title='In app home screen';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.style.pointerEvents='none';f.style.opacity=0;f.style.transition='opacity .4s';
   f.onload=()=>{try{const st=f.contentDocument.createElement('style');st.textContent='span[style*="width:162px;height:32px"]{display:none!important}html,body{overflow:hidden!important}';f.contentDocument.head.appendChild(st)}catch(e){}f.style.opacity=1};
   scr.appendChild(f)}
-// gentle parallax: UI pieces drift with the pointer, each at its own depth
-const stage=document.getElementById('stage');
-if(stage&&!reduce&&matchMedia('(pointer:fine)').matches){const els=[...stage.querySelectorAll('.fl')];let raf=0;
-  stage.closest('.hero').addEventListener('pointermove',e=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    els.forEach(el=>{const d=+el.dataset.d||10;el.style.transform=`translate(${(-x*d).toFixed(1)}px,${(-y*d).toFixed(1)}px)`})})});
-  stage.closest('.hero').addEventListener('pointerleave',()=>els.forEach(el=>el.style.transform=''))}
+// hero pieces stay still: no pointer parallax
 })();
