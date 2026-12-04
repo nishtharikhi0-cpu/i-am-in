@@ -25,11 +25,17 @@ else{
   // zoom far enough that the glass covers the whole viewport
   const g=()=>{const w=296*.634,h=400*.654;return Math.max(innerWidth/w,innerHeight/h)*1.25};
   intro.style.setProperty('--z',g().toFixed(2));
-  const t=[setTimeout(()=>{intro.classList.add('open');shutterSound()},800),setTimeout(()=>intro.classList.add('zoom'),3300),setTimeout(finish,4900)];
+  // the shade lifts on the first tap or key so the browser lets the shutter sound play; it lifts by itself after a few seconds
+  const t=[];let opened=false;
+  const open=()=>{if(opened)return;opened=true;intro.classList.add('open');shutterSound();t.push(setTimeout(()=>intro.classList.add('zoom'),2500),setTimeout(finish,4100))};
+  const hint=document.createElement('div');hint.className='ihint';hint.textContent='Tap to open the window';intro.appendChild(hint);
+  const go=e=>{if(e&&e.target&&e.target.id==='iskip')return;open()};
+  ['pointerdown','touchend','keydown'].forEach(ev=>intro.ownerDocument.addEventListener(ev,go,{once:true,capture:true}));
+  t.push(setTimeout(open,4200));
   const skip=()=>{t.forEach(clearTimeout);finish()};
   document.getElementById('iskip').onclick=skip;
   addEventListener('keydown',e=>{if(e.key==='Escape')skip()},{once:true});
-  setTimeout(finish,8000);
+  setTimeout(finish,12000);
 }
 // the one screen: live home screen of the app inside the iPhone
 function startPhone(){const scr=document.getElementById('scr');if(!scr||scr.dataset.on)return;scr.dataset.on=1;

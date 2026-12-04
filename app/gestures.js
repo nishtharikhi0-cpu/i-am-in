@@ -73,6 +73,20 @@ const col=()=>[...d.querySelectorAll('div[style*="justify-content:flex-end"]')].
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function stream(el){const full=el.textContent;const nodes=el.innerHTML;el.textContent='';const ws=full.split(' ');for(let j=0;j<ws.length;j++){el.textContent+=(j?' ':'')+ws[j];await wait(45)}el.innerHTML=nodes}
 const SND=k=>{try{top.__snd&&top.__snd(k)}catch(e){}};
+// ---- feel: tiny synthesised sounds and the iPhone selection haptic ----
+let _ac=null;const ac=()=>{if(_ac)return _ac;try{const C=w.AudioContext||w.webkitAudioContext;if(C)_ac=new C()}catch(e){}return _ac};
+['pointerdown','touchstart','keydown'].forEach(ev=>d.addEventListener(ev,()=>{const a=ac();if(a&&a.state==='suspended')a.resume().catch(()=>{})},{capture:true,passive:true}));
+const FX=k=>{const a=ac();if(!a||a.state!=='running')return;const t=a.currentTime+.005,sr=a.sampleRate;
+ if(k==='tick'){const n=Math.floor(sr*.012),b=a.createBuffer(1,n,sr),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/n,6);
+  const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=2400;const g=a.createGain();g.gain.value=.22;s.connect(f).connect(g).connect(a.destination);s.start(t);return}
+ if(k==='flip'){const D=.32,n=Math.floor(sr*D),b=a.createBuffer(1,n,sr),c=b.getChannelData(0);for(let i=0;i<n;i++){const x=i/n;c[i]=(Math.random()*2-1)*Math.sin(Math.PI*x)*(.6+.4*Math.sin(x*40))}
+  const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.Q.value=.7;f.frequency.setValueAtTime(1400,t);f.frequency.linearRampToValueAtTime(3800,t+D);
+  const g=a.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.12,t+.06);g.gain.exponentialRampToValueAtTime(.0005,t+D);s.connect(f).connect(g).connect(a.destination);s.start(t)}};
+// iOS 18 Safari plays the system selection haptic when a switch control toggles; elsewhere a 6ms vibration
+let _hl=null;const HAP=()=>{try{if(navigator.vibrate){navigator.vibrate(6);return}
+ if(!_hl){_hl=d.createElement('label');_hl.setAttribute('aria-hidden','true');_hl.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';const i=d.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;_hl.appendChild(i);d.body.appendChild(_hl)}
+ _hl.click()}catch(e){}};
+
 const VIDEO=(()=>{try{return !!top.__video}catch(e){return false}})();
 const isWA=()=>!!d.querySelector('div[style*="#EFE7DE"]');
 const fromIn=k=>k.classList.contains('bb')||k.classList.contains('dmb')||/^\s*(trip planner)/.test((k.innerText||'').replace(/\s+/g,' ').slice(0,60))||/trip planner/.test((k.innerText||'').slice(0,40));
@@ -238,17 +252,11 @@ function addFlow(){const b=d.querySelector('a.xadd');if(!b||b.__s)return;b.__s=1
   SND('send');toast('Shared in College gang');setTimeout(go,1400)})}
 
 // ---- Passport: tabs move the book. The book closes and slides out left, the eVISA or the stamps book slides in from the right ----
-function passportTabs(){const tabs=[...d.querySelectorAll('.ptab[data-tab]')];if(!tabs.length)return;const book=d.querySelector('#pnl-photo .book');let cur='photo';const order=['photo','evisa','stamps'];
- const P=k=>d.getElementById('pnl-'+k);
- const show=async k=>{if(k===cur)return;const from=cur;cur=k;tabs.forEach(t=>{const on=t.dataset.tab===k;t.classList.toggle('k2',on);t.classList.toggle('l2',!on)});SND('tap');
-  const fwd=order.indexOf(k)>order.indexOf(from);
-  if(from==='photo'){book.classList.add('shut');SND('swipe');await wait(430)}
-  P(from).classList.add(fwd?'out-l':'out-r');P(k).classList.remove('out-l','out-r');
-  if(k==='photo'){await wait(480);book.classList.remove('shut')}
-  if(k==='stamps'){const lf=d.getElementById('leaf');if(lf){lf.classList.remove('turned')}}};
- tabs.forEach(t=>{t.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();show(t.dataset.tab)});t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(t.dataset.tab)}})});
- const lf=d.getElementById('leaf');const sb=lf&&lf.closest('.sbook');if(lf&&sb){sb.style.cursor='grab';sb.style.touchAction='pan-y';let x0=null,moved=false;
-  const turn=on=>{if(lf.classList.contains('turned')===on)return;lf.classList.toggle('turned',on);SND('swipe')};
+function passportTabs(){const rads=[...d.querySelectorAll('.prad')];
+ const lf=d.getElementById('leaf');
+ if(rads.length){rads.forEach(r=>r.addEventListener('change',()=>{if(!r.checked)return;FX('flip');HAP();if(r.id==='pt-stamps'&&lf)setTimeout(()=>lf.classList.remove('turned'),650)}));}
+ const sb=lf&&lf.closest('.sbook');if(lf&&sb){sb.style.cursor='grab';sb.style.touchAction='pan-y';let x0=null,moved=false;
+  const turn=on=>{if(lf.classList.contains('turned')===on)return;lf.classList.toggle('turned',on);FX('flip');HAP()};
   sb.addEventListener('pointerdown',e=>{x0=e.clientX;moved=false;sb.style.cursor='grabbing'});
   sb.addEventListener('pointermove',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>8)moved=true});
   const end=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;sb.style.cursor='grab';if(dx<-30)turn(true);else if(dx>30)turn(false);else if(!moved)turn(!lf.classList.contains('turned'))};
@@ -265,7 +273,7 @@ function globe(){const xs=d.querySelector('.xs');if(!xs)return;const wins=[...xs
    w.style.filter=`brightness(${(.72+.28*c).toFixed(3)}) saturate(${(.8+.2*c).toFixed(3)})`;
    w.style.opacity=Math.max(0,Math.min(1,c*1.6)).toFixed(3);w.style.zIndex=Math.round(c*10);
    const h=w.querySelector('.halo');if(h)h.style.opacity=Math.max(0,c*c*c).toFixed(3)})};
- xs.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});upd()}
+ let det=Math.round(xs.scrollLeft/STEP);xs.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd);const k=Math.round(xs.scrollLeft/STEP);if(k!==det){det=k;HAP();FX('tick')}},{passive:true});upd()}
 
 // ---- Vote: tap a place, your ring fills and the bars re-balance ----
 function voteTap(){const rows=[...d.querySelectorAll('.vrw')];if(!rows.length)return;const base=[4,2,0];let pick=-1;

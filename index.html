@@ -107,6 +107,8 @@ a,button,summary,label,[role=button],video{cursor:url(cursor-hot.png) 3 3,pointe
 .ilogo{transition:opacity .6s,transform .6s}
 .iskip{position:absolute;right:28px;bottom:28px;height:36px;padding:0 16px;border-radius:18px;border:0;background:rgba(0,0,0,.06);font:500 13px Figtree,sans-serif;color:#1F1F1F;cursor:pointer;transition:opacity .3s}
 #intro.open .ishade{transform:translateY(-104%)}
+#intro .ihint{position:absolute;left:0;right:0;bottom:12vh;text-align:center;font:500 14px/1 Figtree,sans-serif;color:#6E6E73;letter-spacing:-.1px;opacity:0;animation:ihint .6s ease .6s forwards}#intro.open .ihint{opacity:0!important;transition:opacity .3s}@keyframes ihint{to{opacity:1}}
+
 #intro.open .glass img{transform:scale(1)}
 #intro.zoom .iw{transform:scale(var(--z,10))}
 #intro.zoom .frame{opacity:0}
