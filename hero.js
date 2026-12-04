@@ -37,6 +37,8 @@ else{
   addEventListener('keydown',e=>{if(e.key==='Escape')skip()},{once:true});
   setTimeout(finish,12000);
 }
+// the phone's home screen asks the page for its shutter sound: the page is the one the visitor tapped, so the browser lets it play
+window.__snd=k=>{if(k==='shutter')shutterSound()};
 // the one screen: live home screen of the app inside the iPhone
 function startPhone(){const scr=document.getElementById('scr');if(!scr||scr.dataset.on)return;scr.dataset.on=1;
   const f=document.createElement('iframe');f.src='app/V2Home.html';f.title='In app home screen';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.style.pointerEvents='none';f.style.opacity=0;f.style.transition='opacity .4s';

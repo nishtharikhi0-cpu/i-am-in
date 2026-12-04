@@ -72,13 +72,17 @@ function css(){if(d.getElementById('gcss'))return;const s=d.createElement('style
 const col=()=>[...d.querySelectorAll('div[style*="justify-content:flex-end"]')].find(e=>getComputedStyle(e).position==='absolute'&&e.children.length>1);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function stream(el){const full=el.textContent;const nodes=el.innerHTML;el.textContent='';const ws=full.split(' ');for(let j=0;j<ws.length;j++){el.textContent+=(j?' ':'')+ws[j];await wait(45)}el.innerHTML=nodes}
-const SND=k=>{try{top.__snd&&top.__snd(k)}catch(e){}};
+const SND=k=>{try{if(top!==w&&top.__snd){top.__snd(k);return}}catch(e){}FX(k)};
 // ---- feel: tiny synthesised sounds and the iPhone selection haptic ----
 let _ac=null;const ac=()=>{if(_ac)return _ac;try{const C=w.AudioContext||w.webkitAudioContext;if(C)_ac=new C()}catch(e){}return _ac};
 ['pointerdown','touchstart','keydown'].forEach(ev=>d.addEventListener(ev,()=>{const a=ac();if(a&&a.state==='suspended')a.resume().catch(()=>{})},{capture:true,passive:true}));
 const FX=k=>{const a=ac();if(!a||a.state!=='running')return;const t=a.currentTime+.005,sr=a.sampleRate;
  if(k==='tick'){const n=Math.floor(sr*.012),b=a.createBuffer(1,n,sr),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/n,6);
   const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=2400;const g=a.createGain();g.gain.value=.22;s.connect(f).connect(g).connect(a.destination);s.start(t);return}
+ if(k==='shutter'){const D=1.2,n=Math.floor(sr*D),b=a.createBuffer(1,n,sr),c=b.getChannelData(0);for(let i=0;i<n;i++){const x=i/sr;const rib=Math.max(0,Math.sin(x*2*Math.PI*(24-8*x/D)));c[i]=(Math.random()*2-1)*(.35+.65*Math.pow(rib,6))}
+  const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.Q.value=.9;f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(2600,t+D*.8);
+  const g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.14,t+.1);g.gain.setValueAtTime(.14,t+D*.7);g.gain.exponentialRampToValueAtTime(.0005,t+D);s.connect(f).connect(g).connect(a.destination);s.start(t);
+  const o=a.createOscillator(),og=a.createGain(),tc=t+D-.05;o.type='sine';o.frequency.setValueAtTime(140,tc);o.frequency.exponentialRampToValueAtTime(70,tc+.12);og.gain.setValueAtTime(0,tc);og.gain.linearRampToValueAtTime(.3,tc+.005);og.gain.exponentialRampToValueAtTime(.001,tc+.16);o.connect(og).connect(a.destination);o.start(tc);o.stop(tc+.2);return}
  if(k==='flip'){const D=.32,n=Math.floor(sr*D),b=a.createBuffer(1,n,sr),c=b.getChannelData(0);for(let i=0;i<n;i++){const x=i/n;c[i]=(Math.random()*2-1)*Math.sin(Math.PI*x)*(.6+.4*Math.sin(x*40))}
   const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.Q.value=.7;f.frequency.setValueAtTime(1400,t);f.frequency.linearRampToValueAtTime(3800,t+D);
   const g=a.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.12,t+.06);g.gain.exponentialRampToValueAtTime(.0005,t+D);s.connect(f).connect(g).connect(a.destination);s.start(t)}};
