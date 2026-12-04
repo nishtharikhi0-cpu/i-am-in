@@ -256,15 +256,27 @@ function addFlow(){const b=d.querySelector('a.xadd');if(!b||b.__s)return;b.__s=1
   SND('send');toast('Shared in College gang');setTimeout(go,1400)})}
 
 // ---- Passport: tabs move the book. The book closes and slides out left, the eVISA or the stamps book slides in from the right ----
-function passportTabs(){const rads=[...d.querySelectorAll('.prad')];
- const lf=d.getElementById('leaf');
- if(rads.length){rads.forEach(r=>r.addEventListener('change',()=>{if(!r.checked)return;FX('flip');HAP();if(r.id==='pt-stamps'&&lf)setTimeout(()=>lf.classList.remove('turned'),650)}));}
- const sb=lf&&lf.closest('.sbook');if(lf&&sb){sb.style.cursor='grab';sb.style.touchAction='pan-y';let x0=null,moved=false;
-  const turn=on=>{if(lf.classList.contains('turned')===on)return;lf.classList.toggle('turned',on);FX('flip');HAP()};
-  sb.addEventListener('pointerdown',e=>{x0=e.clientX;moved=false;sb.style.cursor='grabbing'});
-  sb.addEventListener('pointermove',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>8)moved=true});
-  const end=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;sb.style.cursor='grab';if(dx<-30)turn(true);else if(dx>30)turn(false);else if(!moved)turn(!lf.classList.contains('turned'))};
-  sb.addEventListener('pointerup',end);sb.addEventListener('pointerleave',e=>{if(x0!==null)end(e)})}}
+function passportTabs(){const rads=[...d.querySelectorAll('.prad')];if(!rads.length)return;
+ const order=['photo','evisa','stamps'],pn=k=>d.getElementById('pnl-'+k),row=d.querySelector('.prow'),book=d.querySelector('.book'),lf=d.getElementById('leaf');
+ let cur=(rads.find(r=>r.checked)||rads[0]).id.slice(3);
+ order.forEach(k=>{if(k!==cur)pn(k).classList.add(order.indexOf(k)<order.indexOf(cur)?'out-l':'out-r')});
+ const dirFor=(a,b)=>((a==='evisa'&&b==='stamps')||(a==='evisa'&&b==='photo')||(a==='stamps'&&b==='photo'))?'rtl':'ltr';
+ rads.forEach(r=>r.addEventListener('change',()=>{if(!r.checked)return;const nxt=r.id.slice(3),prv=cur;if(nxt===prv)return;cur=nxt;
+  row&&row.classList.toggle('rtl',dirFor(prv,nxt)==='rtl');
+  const fwd=order.indexOf(nxt)>order.indexOf(prv),o=pn(prv),n=pn(nxt);
+  const go=()=>{o.classList.add(fwd?'out-l':'out-r');n.classList.remove('out-l','out-r');FX('flip');HAP();
+   if(nxt==='photo'&&book){book.classList.add('shut');setTimeout(()=>book.classList.remove('shut'),620)}
+   if(nxt==='stamps'&&lf){lf.classList.remove('turned');lf.style.transform=''}};
+  n.style.transition='none';n.classList.remove('out-l','out-r');n.classList.add(fwd?'out-r':'out-l');void n.offsetWidth;n.style.transition='';
+  if(prv==='photo'&&book){book.classList.add('shut');setTimeout(go,420)}else go()}));
+ // the stamp pages are thin: the page follows the finger and a short swipe turns it
+ const sb=lf&&lf.closest('.sbook');if(lf&&sb){let x0=null,base=0,ang=0;
+  const set=a=>{ang=Math.max(0,Math.min(180,a));lf.style.transform='rotateY('+(-ang)+'deg)'};
+  sb.addEventListener('pointerdown',e=>{x0=e.clientX;base=lf.classList.contains('turned')?180:0;lf.style.transition='none';sb.style.cursor='grabbing';try{sb.setPointerCapture(e.pointerId)}catch(_){}});
+  sb.addEventListener('pointermove',e=>{if(x0===null)return;set(base+(x0-e.clientX)*1.25)});
+  const end=e=>{if(x0===null)return;const dx=x0-e.clientX;x0=null;sb.style.cursor='grab';lf.style.transition='';lf.style.transform='';
+   const on=Math.abs(dx)<6?!lf.classList.contains('turned'):(base===0?dx>14:dx>-14);if(on!==lf.classList.contains('turned')){FX('flip');HAP()}lf.classList.toggle('turned',on)};
+  sb.addEventListener('pointerup',end);sb.addEventListener('pointercancel',end)}}
 // ---- Explore: the windows ride a globe — they swing back and drop away as they leave the middle ----
 function globe(){const xs=d.querySelector('.xs');if(!xs)return;const wins=[...xs.querySelectorAll('.win')];if(!wins.length)return;
  // places sit on the face of a sphere: each one follows an arc, foreshortens toward the edge and dims as it turns away. No flat 3D planes, so nothing reads as a cube.
