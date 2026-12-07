@@ -1,8 +1,8 @@
 (()=>{
 const R=document.documentElement,intro=document.getElementById('intro'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let seen=false;try{seen=sessionStorage.getItem('inIntro')==='1'}catch(e){}
+let seen=false;try{sessionStorage.removeItem('inIntro');if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0)}catch(e){}
 function ready(){R.classList.add('ready');startPhone()}
-function finish(){if(R.classList.contains('introdone'))return;R.classList.add('introdone');R.classList.remove('intro');try{sessionStorage.setItem('inIntro','1')}catch(e){}
+function finish(){if(R.classList.contains('introdone'))return;R.classList.add('introdone');R.classList.remove('intro');
   setTimeout(ready,120);setTimeout(()=>intro&&intro.remove(),1200)}
 
 // shutter sound: a plastic window blind sliding up, then settling. Browsers only allow it once the page may play audio.
