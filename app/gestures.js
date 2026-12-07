@@ -195,7 +195,7 @@ async function homeMotion(){mcss();
  const sh=d.querySelector('.wcard .shade');const cta=d.querySelector('.wcard .k2');if(cta)cta.classList.add('glow');
  if(sh){const win=sh.parentElement;sh.style.transform='translateY(0)';
   win.querySelectorAll('img.air').forEach(i=>i.animate([{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:2200,delay:(window!==top?900:600)+200,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'}));
-  await wait(window!==top?900:600);SND('shutter');
+  await wait(window!==top?900:600);
   const a=sh.animate([{transform:'translateY(0)'},{transform:'translateY(-7%)',offset:.14},{transform:'translateY(-3%)',offset:.24},{transform:'translateY(-101%)',offset:.84},{transform:'translateY(-104%)'}],{duration:1600,easing:'cubic-bezier(.55,0,.25,1)',fill:'forwards'});
   await a.finished;sh.style.transform='translateY(-104%)'}
  if(cta)cta.classList.add('on');
